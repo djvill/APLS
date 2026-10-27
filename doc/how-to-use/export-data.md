@@ -5,7 +5,7 @@ permalink: /doc/export-data
 parent: How to use APLS
 nav_order: 60
 has_toc: no
-last_modified_date: 2025-07-08T15:46:14-04:00
+last_modified_date: 2026-10-27T13:21:38-04:00
 ---
 
 # {{ page.title }}
@@ -18,25 +18,77 @@ If you're unfamiliar with searching APLS, you should start with the [Searching t
 
 {% include page_toc.html collapsible=true %}
 
-## Pages that can export data
+## APLS pages that can export data
 
-This documentation page focuses on the [<span class="apls-page">Search results</span> page](#search-results-page), but there are other pages in APLS that let you export data as well.
+This documentation page focuses on the <span class="apls-page">Search results</span> page, but there are other pages in APLS that let you export data as well.
 These pages and the data that they export are:
-- [<span class="apls-page">Participants</span> page]({{ '/doc/browse-participants#export-attributes' | relative_url }})
-  - Lets you export [participant attribute data]({{ '/doc/attribute-typology' | relative_url }})
-- [<span class="apls-page">Transcripts</span> page]({{ '/doc/browse-transcripts#exporting-and-searching-transcripts' | relative_url }})
-  - Lets you export entire transcripts and [transcript attribute data]({{ '/doc/transcript-attributes' | relative_url }}).
-- Individual [<span class="apls-page">Transcript</span> pages]({{ '/doc/view-transcript#export-formatted-' | relative_url }})
-  - Lets you export [selected layers]({{ '/doc/view-transcript#layer-selector' | relative_url }}) from individual transcripts 
-- [<span class="apls-page">Extract</span> page]({{ '/doc/extract-acoustics' | relative_url }})
-  - Lets you upload a [search results `.csv` file](#csv-export) to extract additional information about your search result matches
+- <span class="apls-page">Participants</span> page
+  - Lets you [export participant attributes]({{ '/doc/browse-participants#export-attributes' | relative_url }})
+- <span class="apls-page">Transcripts</span> page
+  - Lets you export [transcript attributes]({{ '/doc/browse-transcripts#exporting-transcript-attributes' | relative_url }}), [formatted transcripts]({{ '/doc/browse-transcripts#exporting-transcripts-and-audio-files' | relative_url }}), and [audio files]({{ '/doc/browse-transcripts#exporting-transcripts-and-audio-files' | relative_url }})
+- Individual <span class="apls-page">Transcript</span> pages
+  - Lets you export [formatted transcripts]({{ '/doc/view-transcript#exporting-the-transcript' | relative_url }}) and [individual utterances as Praat TextGrids]({{ '/doc/view-transcript#opening-utterances-in-praat' | relative_url }})
+- <span class="apls-page">Process with Praat</span> page
+  - Lets you [extract acoustic data]({{ '/doc/extract-acoustics' | relative_url }}) from transcripts using [Praat]
+- <span class="apls-page">Extract data based on search results</span> page and <span class="apls-page">Extract annotations based on time intervals</span> pages
+  - Let you upload a [search results `.csv` file](#csv-export) to extract additional information about your search result matches
 
-## <span class="apls-page">Search results</span> page
+## What you can do on the <span class="apls-page">Search results</span> page
 
-After conducting a search using the [<span class="apls-page">Search</span> page]({{ '/doc/search' | relative_url }}), you will be presented with a page of results for every match in APLS.
-Before diving into the export options of the <span class="apls-page">Search results</span> page, we will cover the layout of the results page.
+The <span class="apls-page">Search results</span> page allows you to:
 
-{% include screengrab.html src="matches/layout.png" %}
+- [View metadata on your search](#viewing-metadata-on-your-search)
+- [Browse matches](#browsing-matches)
+- [View matches in-context in their transcript](#viewing-matches-in-context-in-their-transcript)
+- [Export matches to csv](#exporting-matches-to-csv)
+- [Export transcript fragments containing matches](#exporting-transcript-fragments-containing-matches)
+- [Export audio excerpts containing matches](#exporting-audio-excerpts-containing-matches)
+- [Export a list of matching words or annotations](#exporting-a-list-of-matching-words-or-annotations)
+
+### Page layout
+
+Here's what the <span class="apls-page">Search results</span> page looks like when you [search the <span class="layer">orthography</span> layer]({{ '/doc/your-first-search' | relative_url }}) for `hobbies`:
+
+{% include screengrab.html src="matches/overview.png" layout=true %}
+
+- The <span class="keyterm">match list</span> (highlighted in **red**{:.hl-1} above). This is where you can...
+  - [Browse matches](#browsing-matches)
+  - [View matches in-context in their transcript](#viewing-matches-in-context-in-their-transcript)
+- The <span class="keyterm">header</span> (highlighted in **blue**{:.hl-2} above). This is where you can...
+  - [View metadata on your search](#viewing-metadata-on-your-search)
+- The <span class="keyterm">context selector</span> (highlighted in **green**{:.hl-3} above). This is where you can...
+  - [Browse matches](#browsing-matches)
+- The <span class="keyterm">"more matches" buttons</span> (highlighted in **purple**{:.hl-4} above). This is where you can...
+  - [Browse matches](#browsing-matches)
+- The <span class="keyterm">export menu</span> (highlighted in **orange**{:.hl-5} above). This is where you can...
+  - [Export matches to csv](#exporting-matches-to-csv)
+  - [Export transcript fragments containing matches](#exporting-transcript-fragments-containing-matches)
+  - [Export audio excerpts containing matches](#exporting-audio-excerpts-containing-matches)
+  - [Export a list of matching words or annotations](#exporting-a-list-of-matching-words-or-annotations)
+
+{: .note}
+> You'll probably see a different number just after `threadId` in the URL than what is shown in the screenshot.
+> You'll probably also see a different number just before `milliseconds` in the <span class="keyterm">header</span>.
+
+### Accessing the <span class="apls-page">Search results</span> page
+
+The main way to reach the <span class="apls-page">Search results</span> page is to [create a search]({{ '/doc/search' | relative_url }}) on the <span class="apls-page">Search</span> page.
+A new tab with the <span class="apls-page">Search results</span> page should pop up once the search completes (as long as there's 1+ matches to display).
+
+{: .note}
+> If a new tab doesn't pop up, then either:
+>
+> - The search is still in progress.
+> - The search stopped because it was cancelled or yielded an error.
+> - The search returned 0 matches.
+> - Your browser [blocked the pop-up]({{ '/doc/your-first-search#allow-pop-ups' | relative_url }}).
+> - The _No matches, only a count of results_ [display option]({{ '/doc/search-filters-and-options#display-option' | relative_url }}) checkbox is selected on the <span class="apls-page">Search</span> page.
+
+You can also reach the <span class="apls-page">Search results</span> page by uploading a previously-downloaded results .csv file to the <span class="apls-page">Extract data based on search results</span> page.
+
+## Viewing metadata on your search
+
+## Browsing search results
 
 The header at the top of the screen displays the search that was conducted.
 The syntax for these searches is the layer that was searched followed by the pattern that the layer was searched for.
@@ -68,19 +120,9 @@ Clicking the text of the match will take you directly to the location for that m
 If you search has more than 20 matches, the <span class="apls-page">Search results</span> page will initially only display the first 20 matches.
 You can display more results by clicking the `n More Matches` or `n Remaining Matches` buttons at the bottom of the results list.
 
-### Exporting data from the <span class="apls-page">Search results</span> page
+## Viewing matches in-context in their transcript
 
-Once you have selected the match results and amount of context you're interested in, you can export your results as 4 different types of data:
-- [`.csv`](#csv-export) 
-- [Dictionary](#dictionary-export) (`.txt`) 
-- [Utterance](#utterance-export) 
-- [Audio](#audio-export) 
-
-#### _CSV Export_
-
-<!-- 
-add in some more screengrabs throughout this page
--->
+## Exporting matches to csv
 
 Clicking the _CSV Export_ button will download the selected results as a `.csv` file.
 
@@ -134,38 +176,7 @@ These lock icons let you anchor the data exported for that layer to the start or
 > This means that regardless of the number of annotations specified in the numeric box, using either of the lock icons will cause that layer to only export data for one annotation.
 > Selecting _both_ lock icons will cause that layer to export data only for annotations that do not have any [horizontal peers]({{ '/doc/layer-typology#alignment-and-horizontal-peers' | relative_url }}).
 
-
-#### _Dictionary Export_
-
-Clicking the _Dictionary Export_ button will download information about all the results of the search as a `.txt` file.
-
-The default option for _Dictionary Export_ is _[just orthography, no entries]_, which creates a `.txt` file containing the <span class="layer">orthography</span> layer spelling for every **unique** item matched by the search without additional information from other layers.
-
-{: .try-it }
-> To find all unique words that follow the word "not" in APLS:
-> 1. Go to the [<span class="apls-page">Search</span> page](https://apls.pitt.edu/labbcat/search).
-> 1. Enter `not` into the orthography input field.
-> 1. Click the `+` button on the right side of the input field to make the search one word wider.
-> 1. Enter `.*` into the second orthography input field.
-> 1. Click the _Search_ button.
-> 1. Click the _Dictionary Export_ button and download the `.txt` to view the unique matches for the search.
-
-Clicking the ▼ button next to _Dictionary Export_ allows you to select the [layer]({{ '/doc/layer-field-guide' | relative_url }}) information that you would like to export in the `.txt` file.
-
-These [layer]({{ '/doc/layer-field-guide' | relative_url }}) options will include the information that is **present** for that layer.
-This means that if there is not any information in the selected layer for your search matches, then the _Dictionary Export_ `.txt` will not include that match in the file.
-
-{: .try-it }
-> To find words that start with "cranberry" and have a custom DISC pronounciation on the <span class="layer">pronounce</span> layer:
-> 1. Go to the [<span class="apls-page">Search</span> page](https://apls.pitt.edu/labbcat/search).
-> 1. Enter `cranberry.*` into the orthography input field.
-> 1. Click the _Search_ button.
-> 1. Click the ▼ button next to _Dictionary Export_ and select <span class="layer">pronounce</span>.
-> 1. Click the _Dictionary Export_ button and download the `.txt` to view the unique matches for the search that have information on the <span class="layer">pronounce</span> layer.
-> - The `.txt` file should not have entries for words like "cranberry" or "cranberry's" because those words don't have a custom DISC pronounciation in APLS.
-
-
-#### _Utterance Export_
+## Exporting transcript fragments containing matches
 
 Clicking the _Utterance Export_ button will download the utterances containing the selected matches in a transcript format of your choice.
 
@@ -194,8 +205,7 @@ At least one of the layers in your search pattern must be selected in the "Layer
 {:.note}
 > _Tag targets_ only applies to transcript formats that support tiered annotations.
 
-
-#### _Audio Export_
+## Exporting audio excerpts containing matches
 
 Clicking the _Audio Export_ button will download the utterances containing the selected matches as `.wav` audio files.
 
@@ -206,3 +216,34 @@ This option additionally ensures that utterances containing multiple matches wil
 When _Prefix names_ is not toggled on, utterances containing multiple matches will only export a single audio file for that utterance.
 
 <!-- the location for `prefix names` has been changed in apls-dev to be in the expandable menu for this export option -->
+
+## Exporting a list of matching words or annotations
+
+Clicking the _Dictionary Export_ button will download information about all the results of the search as a `.txt` file.
+
+The default option for _Dictionary Export_ is _[just orthography, no entries]_, which creates a `.txt` file containing the <span class="layer">orthography</span> layer spelling for every **unique** item matched by the search without additional information from other layers.
+
+{: .try-it }
+> To find all unique words that follow the word "not" in APLS:
+> 1. Go to the [<span class="apls-page">Search</span> page](https://apls.pitt.edu/labbcat/search).
+> 1. Enter `not` into the orthography input field.
+> 1. Click the `+` button on the right side of the input field to make the search one word wider.
+> 1. Enter `.*` into the second orthography input field.
+> 1. Click the _Search_ button.
+> 1. Click the _Dictionary Export_ button and download the `.txt` to view the unique matches for the search.
+
+Clicking the ▼ button next to _Dictionary Export_ allows you to select the [layer]({{ '/doc/layer-field-guide' | relative_url }}) information that you would like to export in the `.txt` file.
+
+These [layer]({{ '/doc/layer-field-guide' | relative_url }}) options will include the information that is **present** for that layer.
+This means that if there is not any information in the selected layer for your search matches, then the _Dictionary Export_ `.txt` will not include that match in the file.
+
+{: .try-it }
+> To find words that start with "cranberry" and have a custom DISC pronounciation on the <span class="layer">pronounce</span> layer:
+> 1. Go to the [<span class="apls-page">Search</span> page](https://apls.pitt.edu/labbcat/search).
+> 1. Enter `cranberry.*` into the orthography input field.
+> 1. Click the _Search_ button.
+> 1. Click the ▼ button next to _Dictionary Export_ and select <span class="layer">pronounce</span>.
+> 1. Click the _Dictionary Export_ button and download the `.txt` to view the unique matches for the search that have information on the <span class="layer">pronounce</span> layer.
+> - The `.txt` file should not have entries for words like "cranberry" or "cranberry's" because those words don't have a custom DISC pronounciation in APLS.
+
+{% include linklist.html %}
