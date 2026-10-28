@@ -14,12 +14,16 @@ setLight = function() {
 	document.documentElement.classList.remove('dark-mode');
 	document.documentElement.style.colorScheme = 'light';
 	document.cookie = `${COOKIE_NAME}=false; expires=Fri, 31 Dec 9999 23:59:59 GMT;"`
+	document.querySelectorAll("img.github-icon")
+	        .forEach(x => x.src = x.src.replace(/(Black|White).svg$/, 'Black.svg'));
 }
 setDark = function() {
 	jtd.setTheme('apls-dark');
 	document.documentElement.classList.add('dark-mode');
 	document.documentElement.style.colorScheme = 'dark';
 	document.cookie = `${COOKIE_NAME}=true; expires=Fri, 31 Dec 9999 23:59:59 GMT;"`
+	document.querySelectorAll("img.github-icon")
+	        .forEach(x => x.src = x.src.replace(/(Black|White).svg$/, 'White.svg'));
 }
 
 /* Initial scheme setting */
