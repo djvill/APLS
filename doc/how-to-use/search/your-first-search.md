@@ -5,7 +5,7 @@ permalink: /doc/your-first-search
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2026-10-26T11:02:38-04:00
+last_modified_date: 2026-10-28T10:07:17-04:00
 ---
 
 # {{ page.title }}
@@ -72,8 +72,8 @@ Here's what that should look like:
 
 Let's break down the things we need to know about:
 
-- The <span class="keyterm">match list</span> (highlighted in **red**{:.hl-1}) displays the search results.
-  - As you can see, the match list includes 13 matches. This is consistent with the `Found 13 results` message that appeared below the progress bar on the <span class="apls-page">Search</span> page.
+- The <span class="keyterm">match list</span> (highlighted in **red**{:.hl-1}) displays the matches. Each match is shown on its own line.
+  - As you can see, the match list shows 13 matches. This is consistent with the `Found 13 results` message that appeared below the progress bar on the <span class="apls-page">Search</span> page.
 
 Each line in the match list consists of:
 
@@ -190,6 +190,8 @@ However, there is no **single** word in any transcript whose <span class="layer"
 {% include screengrab.html src="search/multiple-words-one-box.png" %}
 
 If you want to find multi-word phrases, you need to widen the search matrix, as explained in the [Searching multiple words]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}) section of the [Searching complex patterns]({{ '/doc/search-complex-patterns' | relative_url }}) documentation page.
+
+{% comment %}TODO add section on errors, cancelling{% endcomment %}
 
 {% include linklist.html %}
 

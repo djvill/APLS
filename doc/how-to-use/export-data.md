@@ -5,7 +5,7 @@ permalink: /doc/export-data
 parent: How to use APLS
 nav_order: 60
 has_toc: no
-last_modified_date: 2026-10-27T13:21:38-04:00
+last_modified_date: 2026-10-28T10:07:16-04:00
 ---
 
 # {{ page.title }}
@@ -54,13 +54,9 @@ Here's what the <span class="apls-page">Search results</span> page looks like wh
 - The <span class="keyterm">match list</span> (highlighted in **red**{:.hl-1} above). This is where you can...
   - [Browse matches](#browsing-matches)
   - [View matches in-context in their transcript](#viewing-matches-in-context-in-their-transcript)
-- The <span class="keyterm">header</span> (highlighted in **blue**{:.hl-2} above). This is where you can...
+- The <span class="keyterm">results header</span> (highlighted in **blue**{:.hl-2} above). This is where you can...
   - [View metadata on your search](#viewing-metadata-on-your-search)
-- The <span class="keyterm">context selector</span> (highlighted in **green**{:.hl-3} above). This is where you can...
-  - [Browse matches](#browsing-matches)
-- The <span class="keyterm">"more matches" buttons</span> (highlighted in **purple**{:.hl-4} above). This is where you can...
-  - [Browse matches](#browsing-matches)
-- The <span class="keyterm">export menu</span> (highlighted in **orange**{:.hl-5} above). This is where you can...
+- The <span class="keyterm">export menu</span> (highlighted in **green**{:.hl-3} above). This is where you can...
   - [Export matches to csv](#exporting-matches-to-csv)
   - [Export transcript fragments containing matches](#exporting-transcript-fragments-containing-matches)
   - [Export audio excerpts containing matches](#exporting-audio-excerpts-containing-matches)

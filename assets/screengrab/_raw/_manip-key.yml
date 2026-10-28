@@ -46,7 +46,7 @@ constants:
     search_input_top: 675
     search_input_syllables_top: 673
     search_progress_top: 815
-    matches_list_top: 363
+    matches_list_top: 330
   width:
     window: 1920
     top_menu: 875
@@ -67,6 +67,7 @@ constants:
     search_numeric_input_box: 300
     search_input_picker: 1149
     search_progress: 765
+    matches_list: 590 # for orthography=hobbies
   height:
     window: 1128
     dropdown: 24
@@ -86,6 +87,7 @@ constants:
     search_input_syllables: 89
     search_input_picker: 383
     search_progress: 155
+    matches_list: 566 # for orthography=hobbies
     horizontal_scrollbar: 24
   # square elements
   size:
@@ -2005,14 +2007,14 @@ screengrabs:
   offset_x: offset_x$window_left
   offset_y: offset_y$page_top
   width: width$window
-  height: height$window - offset_y$page_top
+  height: height$window - offset_y$page_top - height$horizontal_scrollbar
   drawing:
       # match list
     - func: rect
       xleft: offset_x$matches_list_left
       ytop: offset_y$matches_list_top
-      xright: 475
-      ybottom: 1050
+      xright: offset_x$matches_list_left + width$matches_list + 10
+      ybottom: 1125 # off the end of the page
       border: highlight_colors$hl_1
       lty: dashed
       lwd: 5
@@ -2854,8 +2856,8 @@ screengrabs:
     - func: rect
       xleft: offset_x$matches_list_left
       ytop: offset_y$matches_list_top
-      xright: 475
-      ybottom: 810
+      xright: offset_x$matches_list_left + width$matches_list
+      ybottom: offset_y$matches_list_top + height$matches_list
       border: highlight_colors$hl_1
       lty: dashed
       lwd: 5
@@ -2868,31 +2870,13 @@ screengrabs:
       border: highlight_colors$hl_2
       lty: dashed
       lwd: 5
-      # context selector
-    - func: rect
-      xleft: 317
-      ytop: 332
-      xright: 615
-      ybottom: 363
-      border: highlight_colors$hl_3
-      lty: dashed
-      lwd: 5
-      # "more matches" buttons
-    - func: rect
-      xleft: 192
-      ytop: 810
-      xright: 610
-      ybottom: 863
-      border: highlight_colors$hl_4
-      lty: dashed
-      lwd: 5
       # export menu
     - func: rect
       xleft: 23
-      ytop: 894
+      ytop: offset_y$matches_list_top + height$matches_list
       xright: 305
       ybottom: 1095
-      border: highlight_colors$hl_5
+      border: highlight_colors$hl_3
       lty: dashed
       lwd: 5
 
