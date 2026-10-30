@@ -6,7 +6,7 @@ parent: How to use APLS
 has_children: yes
 has_toc: no
 nav_order: 20
-last_modified_date: 2026-10-14T16:15:06-04:00
+last_modified_date: 2026-10-30T17:09:45-04:00
 ---
 
 # {{ page.title }}
@@ -104,8 +104,8 @@ In the example above, the interviewer Barbara Johnstone is speaking in the first
 If there's overlapping speech, participants' turns are shown side-by-side;
 this is the case in the second line above, where Barbara Johnstone and CB01 overlap one another.
 Bold text is used for CB01's words and the `CB01` speaker code, since CB01 is the <span class="keyterm">main participant</span> in this transcript (that is, the interviewee).
-Finally, the text in {% include layer-color.html layer="noise" %} italics represents noises, whether produced by a participant (e.g., breathing, smacking lips) or not (e.g., banging, car horns).
-(You'll also see _unclear_ in {% include layer-color.html layer="noise" %} italics when the original transcriber couldn't figure out what the participant was saying.)
+Finally, the text in {% include layer-color.html layer="noise" no_box=true %} italics represents noises, whether produced by a participant (e.g., breathing, smacking lips) or not (e.g., banging, car horns).
+(You'll also see _unclear_ in {% include layer-color.html layer="noise" no_box=true %} italics when the original transcriber couldn't figure out what the participant was saying.)
 
 When you're reading the transcript, you'll also notice some bits of punctuation in participants' turns:
 
@@ -437,11 +437,11 @@ Here's that same view of `CB01interview3.eaf` after clicking _segment_ in the la
 A few things have happened here:
 
 - The transcript body now includes <span class="layer">segment</span> annotations, colored {% include layer-color.html layer="segment" %}
-- In the layer picker, `segment (4143)` is now colored {% include layer-color.html layer="segment" %}, matching the annotations in the transcript body
+- In the layer picker, `segment (4143)` is now colored {% include layer-color.html layer="segment" no_box=true %}, matching the annotations in the transcript body
 - The [IPA/DISC toggle](#displaying-phonological-layers-in-disc) now appears to the right of `segment (4143)`
   - This only appears for phonological layers like <span class="layer">segment</span>
 
-If you click _segment_ again to deselect it, the <span class="layer">segment</span> annotations and the IPA/DISC toggle disappear but `segment (4143)` remains colored {% include layer-color.html layer="segment" %}:
+If you click _segment_ again to deselect it, the <span class="layer">segment</span> annotations and the IPA/DISC toggle disappear but `segment (4143)` remains colored {% include layer-color.html layer="segment" no_box=true %}:
 
 {% include screengrab.html src="transcript/layer-picker-no-segment.png" %}
 
@@ -569,7 +569,7 @@ By comparison, `HD06interview1.eaf`, one of the longest transcripts in APLS (ove
 
 Annotation counts can give us clues about the structure of the data and how layers relate to one another.
 For example, `HD06interview1.eaf` has one fewer <span class="layer">orthography</span> annotation than <span class="layer">word</span> annotations, unlike `CB01interview3.eaf`.
-That's because the second word of the interview is redacted---Interviewer HD says the speaker's name (as the {% include layer-color.html layer="redaction" %} <span class="layer">redaction</span> annotation shows).
+That's because the second word of the interview is redacted---Interviewer HD says the speaker's name (as the {% include layer-color.html layer="redaction" no_box=true %} <span class="layer">redaction</span> annotation shows).
 Otherwise, every <span class="layer">word</span> annotation has a corresponding <span class="layer">orthography</span> annotation.
 
 Like the layer picker's [icons](#icons), there's a _Show annotation counts_ setting, which APLS remembers if you navigate to other <span class="apls-page">Transcript</span> pages in the same browser tab.

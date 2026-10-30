@@ -1,0 +1,6 @@
+/* Colored rectangles for transcript layer colors
+   Credit: https://stackoverflow.com/a/46572990 */
+.layer-color:not(.no-box):after {
+  content: '▮'; // &#9646;
+  color: var(--layer-hex);
+}
