@@ -5,7 +5,7 @@ permalink: /doc/your-first-search
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2026-10-28T10:07:17-04:00
+last_modified_date: 2026-10-30T16:30:59-04:00
 ---
 
 # {{ page.title }}
@@ -78,11 +78,11 @@ Let's break down the things we need to know about:
 Each line in the match list consists of:
 
 - The <span class="keyterm">before-match context</span> (the first few highlighted in **blue**{:.hl-2}).
-  - This displays the word immediately before the word(s) that match the search pattern.
+  - This displays the word(s) immediately before the word(s) that match the search pattern.
 - The <span class="keyterm">match link</span> (the first few highlighted in **green**{:.hl-3}).
   - This displays the word(s) that match the search pattern.
 - The <span class="keyterm">after-match context</span> (the first few highlighted in **purple**{:.hl-4}).
-  - This displays the word immediately after the word(s) that match the search pattern.
+  - This displays the word(s) immediately after the word(s) that match the search pattern.
 
 For this simple search, all of the match links display `test`.
 This makes sense---our search pattern asked APLS to find all words whose <span class="keyterm">annotation</span> on the <span class="layer">orthography</span> layer is `test`.
@@ -130,7 +130,7 @@ To demonstrate what we mean, when you enter _yinzer_ into the <span class="layer
 {% include screengrab.html src="matches/orthography-yinzer.png" %}
 
 As you can see, the match links in the match list don't all look exactly the same: `yinzer ?`, `yinzer`, `yinzer .`, etc.
-That's because regardless of which layer(s) you include in your search matrix, the match list will display matches (including before/after-match context) as they appear in the <span class="layer">word</span> layer.
+That's because regardless of which layer(s) you include in your search matrix, the match list will display matches (and context) as they appear in the <span class="layer">word</span> layer.
 
 Similarly, when you search for _market_ on the <span class="layer">orthography</span> layer, the matches include both lowercase `market` and uppercase `Market`.
 (The uppercase `Market`s refer to the now-closed [Market House] in Cranberry Township, Downtown Pittsburgh's Market Square, and other proper nouns.)
