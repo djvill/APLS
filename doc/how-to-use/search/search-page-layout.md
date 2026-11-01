@@ -5,7 +5,7 @@ permalink: /doc/search-page-layout
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 15
-last_modified_date: 2026-10-21T17:10:45-04:00
+last_modified_date: 2026-11-01T16:15:16-05:00
 ---
 
 # {{ page.title }}
@@ -57,11 +57,11 @@ Let's break down what we're seeing:
   {%- comment %}TODO: Add missing annotations to inverted-matches{% endcomment %}
 - The {% include labbcat-icon.html src="add.svg" %} buttons let you change the width of the search matrix.
   - The large {% include labbcat-icon.html src="add.svg" %} button to the right of the pattern inputs (highlighted in **green**{:.hl-3} above) [widens the search matrix by another word]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}).
-  - For layers with segment [scope]({{ '/doc/layer-typology#scope' }}) (like <span class="layer">segment</span>), there's also a small {% include labbcat-icon.html src="add.svg" %} button (highlighted in **purple**{:.hl-4} above) that lets you search for [multiple segments within a word]({{ '/doc/search-segments#searching-for-multiple-segments-within-a-word' | relative_url }}).
-- The {% include labbcat-icon.html src="expand-down.svg" %} buttons (highlighted in **orange**{:.hl-5} above) open a [symbol picker]({{ '/doc/search-other-layers#symbol-picker' | relative_url}}), which helps with inputting patterns for layers that have specific [notation systems]({{ '/doc/layer-typology#notation-system' }}) (like <span class="layer">overlap</span>, <span class="layer">syllables</span>, and <span class="layer">segment</span>).
+  - For layers with segment [scope]({{ '/doc/layer-typology#scope' |relative_url }}) (like <span class="layer">segment</span>), there's also a small {% include labbcat-icon.html src="add.svg" %} button (highlighted in **purple**{:.hl-4} above) that lets you search for [multiple segments within a word]({{ '/doc/search-segments#searching-for-multiple-segments-within-a-word' | relative_url }}).
+- The {% include labbcat-icon.html src="expand-down.svg" %} buttons (highlighted in **orange**{:.hl-5} above) open a [symbol picker]({{ '/doc/search-other-layers#symbol-picker' | relative_url}}), which helps with inputting patterns for layers that have specific [notation systems]({{ '/doc/layer-typology#notation-system' | relative_url }}) (like <span class="layer">overlap</span>, <span class="layer">syllables</span>, and <span class="layer">segment</span>).
   {%- comment %}TODO: Add a under-the-hood listing layers with a symbol picker{% endcomment %}
-- The {% include labbcat-icon.html src="target.svg" %} icons (highlighted in **brown**{:.hl-7} above) let you define the "token of interest" when searching [across words]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}), [within words]({{ '/doc/search-segments' | relative_url }}), or [across layers]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}), given that annotations differ by both [scope]({{ '/doc/layer-typology#scope' }}) and [alignment]({{ '/doc/layer-typology#alignment-and-horizontal-peers' }}).
+- The {% include labbcat-icon.html src="target.svg" %} icons (highlighted in **brown**{:.hl-7} above) let you define the "token of interest" when searching [across words]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}), [within words]({{ '/doc/search-segments' | relative_url }}), or [across layers]({{ '/doc/search-complex-patterns#searching-multiple-words' | relative_url }}), given that annotations differ by both [scope]({{ '/doc/layer-typology#scope' | relative_url }}) and [alignment]({{ '/doc/layer-typology#alignment-and-horizontal-peers' | relative_url }}).
   {%- comment %}TODO: Add a under-the-hood listing layers with a target icon{% endcomment %}
-- The {% include labbcat-icon.html src="lock-unlocked.svg" %}{:style="opacity:0.5;"} icons (highlighted in **pink**{:.hl-8} above) let you [anchor a pattern]({{ '/doc/anchoring-searches' | relative_url }}) to the beginning or end another layer's [scope]({{ '/doc/layer-typology#scope' }}).
+- The {% include labbcat-icon.html src="lock-unlocked.svg" %}{:style="opacity:0.5;"} icons (highlighted in **pink**{:.hl-8} above) let you [anchor a pattern]({{ '/doc/anchoring-searches' | relative_url }}) to the beginning or end another layer's [scope]({{ '/doc/layer-typology#scope' | relative_url }}).
   {%- comment %}TODO: Add a under-the-hood listing layers with anchor icons{% endcomment %}
-- Black lines at the top of a pattern input (highlighted in **yellow**{:.hl-6} above) indicate that the layer has either span or phrase [scope]({{ '/doc/layer-typology#scope' }}) (like <span class="layer">overlap</span> and <span class="layer">turn</span>).
+- Black lines at the top of a pattern input (highlighted in **yellow**{:.hl-6} above) indicate that the layer has either span or phrase [scope]({{ '/doc/layer-typology#scope' | relative_url }}) (like <span class="layer">overlap</span> and <span class="layer">turn</span>).

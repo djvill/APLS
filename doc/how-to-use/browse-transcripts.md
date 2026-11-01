@@ -4,7 +4,7 @@ contributors: [Dan Villarreal, Jack Rechsteiner]
 permalink: /doc/browse-transcripts
 parent: How to use APLS
 nav_order: 30
-last_modified_date: 2026-10-26T11:02:54-04:00
+last_modified_date: 2026-11-01T16:15:16-05:00
 ---
 
 # {{ page.title }} {#page-title}
@@ -194,8 +194,8 @@ This count will decrease as you specify more filters.
 
 {% assign dur = site.attributes | where_exp: "item", "item.synced.attribute == 'duration'" | first %}
 
-Each filter corresponds to a transcript attribute, listed by its [display title]({{ '/doc/attribute-typology#display-title' }}) (such as `Duration (sec)`).
-You can hover over the filter to see the attribute's [export name]({{ '/doc/attribute-typology#export-name' }}) (`transcript_duration`) and description (`{{ dur.synced.short_description }}`):
+Each filter corresponds to a transcript attribute, listed by its [display title]({{ '/doc/attribute-typology#display-title' | relative_url }}) (such as `Duration (sec)`).
+You can hover over the filter to see the attribute's [export name]({{ '/doc/attribute-typology#export-name' | relative_url }}) (`transcript_duration`) and description (`{{ dur.synced.short_description }}`):
 
 {% include screengrab.html src="transcripts/filters-tooltip.png" %}
 

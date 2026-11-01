@@ -6,7 +6,7 @@ parent: How to use APLS
 has_children: yes
 has_toc: no
 nav_order: 20
-last_modified_date: 2026-10-30T17:09:45-04:00
+last_modified_date: 2026-11-01T16:15:16-05:00
 ---
 
 # {{ page.title }}
@@ -115,7 +115,7 @@ When you're reading the transcript, you'll also notice some bits of punctuation 
 - `___` for redactions
 
 {: .note}
-> Decisions about where to place turn boundaries, what counts as a pause, what is an incomplete word, and what should be redacted are made by trained transcribers in accordance with the [APLS transcription convention]({{ '/doc/transcription-convention' }}).
+> Decisions about where to place turn boundaries, what counts as a pause, what is an incomplete word, and what should be redacted are made by trained transcribers in accordance with the [APLS transcription convention]({{ '/doc/transcription-convention' | relative_url }}).
 
 One thing you **won't** notice are periods for the end of sentences.
 Although we're used to breaking up written language into sentences, this is actually not that common in normal spontaneous speech.
@@ -149,7 +149,7 @@ The audio will stop at the end of the line, but you can click the play button on
 There are two other parts of the media player that we cover below (since they're not related to listening to the transcript):
 
 - The _mp3_ and _wav_ links, which [download](#downloading-audio) the audio file in those file formats
-- The {% include labbcat-icon.html src="text-praat-textgrid.png" %} icon, which is related to the [Praat integration]({{ '/doc/praat-integration'}})
+- The {% include labbcat-icon.html src="text-praat-textgrid.png" %} icon, which is related to the [Praat integration]({{ '/doc/praat-integration' | relative_url }})
 
 
 ## Navigating to other transcripts
@@ -393,7 +393,7 @@ If you'd prefer DISC in the transcript body, you can change that using the [laye
 As mentioned [above](#annotation-tooltips), when you hover over a phonological annotation in the transcript body, you'll see a tooltip with its DISC representation.
 In addition, [exported transcripts](#exporting-the-transcript) and [utterances](#opening-utterances-in-praat) represent phonological layers in DISC.
 
-Elsewhere in APLS, DISC is used for [searching phonological layers]({{ '/doc/search-other-layers#searching-phonological-layers' | relative_url }}) and [exporting]({{ '/doc/export-data' }}) search results.
+Elsewhere in APLS, DISC is used for [searching phonological layers]({{ '/doc/search-other-layers#searching-phonological-layers' | relative_url }}) and [exporting]({{ '/doc/export-data' | relative_url }}) search results.
 In fact, phonological layers are just one <span class="keyterm">data type</span>, and DISC is just one <span class="keyterm">notation system</span>.
 For more information, see the [layer typology]({{ '/doc/layer-typology' | relative_url }}) documentation page.
 
@@ -473,7 +473,7 @@ For example, here's what it looks like when you select _timing_, then select _sp
 
 {% include screengrab.html src="transcript/layer-picker-no-projects.png" %}
 
-For more information about projects, see the [layer typology]({{ '/doc/layer-typology#project' }}) documentation page.
+For more information about projects, see the [layer typology]({{ '/doc/layer-typology#project' | relative_url }}) documentation page.
 
 ### Information about layers
 
