@@ -3,7 +3,7 @@ title: Layer typology
 permalink: /doc/layer-typology
 parent: Layers and attributes
 nav_order: 10
-last_modified_date: 2026-10-12T20:30:55-04:00
+last_modified_date: 2026-11-02T09:36:08-05:00
 ---
 
 # Layers: {{ page.title }}
@@ -52,7 +52,7 @@ From longest to shortest, these are:
   
 - [Exporting data]({{ '/doc/export-data' | relative_url }})
   - Layers are organized into columns by scope
-  - Depending on how you're exporting data, there might be additional columns. For example, when [exporting a formatted transcript]({{ '/doc/export-data#export-formatted-transcript' | relative_url }}), you can also export participant and transcript attributes:
+  - Depending on how you're exporting data, there might be additional columns. For example, when [exporting a formatted transcript]({{ '/doc/browse-transcripts#export-formatted' | relative_url }}), you can also export participant and transcript attributes:
   {% include screengrab.html src="transcripts/export-formatted.png" %}
 
 

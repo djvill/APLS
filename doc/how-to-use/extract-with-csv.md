@@ -5,7 +5,7 @@ permalink: /doc/extract-with-csv
 parent: Exporting data
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2025-05-27T16:16:14-04:00
+last_modified_date: 2026-11-02T09:36:06-05:00
 ---
 
 # {{ page.title }}
@@ -143,7 +143,7 @@ For example, setting this to 1 will cause the `.csv` to add one column containin
 If there are empty columns in the `.csv`, that means that the selected layer did not contain enough annotations to fill all the columns.
 
 {:.note}
-> The "Annotations per layer" setting is similar to selecting the number of annotations to include in the [_CSV Export_ on the <span class="apls-page">Search results</span> page]({{ '/doc/export-data#csv-export' | relative_url }}).
+> The "Annotations per layer" setting is similar to selecting the number of annotations to include in the [_CSV Export_ on the <span class="apls-page">Search results</span> page]({{ '/doc/export-data##exporting-matches-to-csv' | relative_url }}).
 > However, the "Annotations per layer" setting will apply to **all** of the layers you have selected.
 
 The "Offsets" setting lets you select whether or not the exported `.csv` will contain start and end times for the annotation labels.

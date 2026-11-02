@@ -4,7 +4,7 @@ permalink: /doc/code-tokens
 parent: How to use APLS
 nav_order: 65
 has_toc: false
-last_modified_date: 2025-11-11T14:26:20-05:00
+last_modified_date: 2026-11-02T09:36:06-05:00
 ---
 
 # {{ page.title }}
@@ -41,8 +41,8 @@ The coding (and data analysis) workflow usually looks something like this:
 
 1. Create a [search]({{ '/doc/search' | relative_url }}) where each match is one token of the variable you're interested in, for the participants and/or transcripts in your sample.
    - This can take some trial and error!
-1. [Export search results to CSV]({{ '/doc/export-data#csv-export' | relative_url }}).
-   - If [coding by listening to audio](#coding-tokens-by-listening-to-audio), export [utterances as Praat TextGrids]({{ '/doc/export-data#utterance-export' | relative_url }}) and [audio files]({{ '/doc/export-data#audio-export' | relative_url }}) as well.
+1. [Export search results to CSV]({{ '/doc/export-data#exporting-matches-to-csv' | relative_url }}).
+   - If [coding by listening to audio](#coding-tokens-by-listening-to-audio), export [utterances as Praat TextGrids]({{ '/doc/export-data#exporting-utterances-containing-matches' | relative_url }}) and [audio files]({{ '/doc/export-data#exporting-utterance-audio-files-containing-matches' | relative_url }}) as well.
 1. Enter codes in a new CSV column.
    - CSVs can be read and edited in spreadsheet programs like Microsoft Excel, Numbers for Mac, or Google Sheets.
    - If coding by listening to audio, you can use the [`CodeTokens.praat` Praat script](#codetokens_praat) to make this much faster.

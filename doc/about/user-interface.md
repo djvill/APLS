@@ -3,7 +3,7 @@ title: User interface
 permalink: /doc/user-interface
 parent: Version history
 nav_order: 10
-last_modified_date: 2026-11-01T16:15:15-05:00
+last_modified_date: 2026-11-02T09:36:06-05:00
 ---
 
 # {{ page.title }}
@@ -133,7 +133,7 @@ The comparison images in this section come from the [HD05interview2.eaf](https:/
   {% include compare-ui.html file="transcript-body/phono-labels" caption='The start of a turn around 31 seconds, with the segment layer switched on' %}
 - **Word menu**: Options relabeled to be more descriptive and rearranged to put commonly-used options higher. The clicked-on word is styled to make it more obvious which word has been selected.
   {% include compare-ui.html file="transcript-body/word-menu" caption='The menu that appears when clicking on a word early in the transcript' %}
-  - **Don't clobber result highlights**: The word menu allows users to create a permalink by selecting _Utterance_ or _Word_. Previously, this would remove any highlighting of [search results]({{ '/doc/export-data#search-results-page' | relative_url }}). Now, permalinking doesn't remove this highlighting.
+  - **Don't clobber result highlights**: The word menu allows users to create a permalink by selecting _Utterance_ or _Word_. Previously, this would remove any highlighting of [search results]({{ '/doc/export-data#search-results-page-layout' | relative_url }}). Now, permalinking doesn't remove this highlighting.
 
 
 ## <span class="apls-page">Search</span> page

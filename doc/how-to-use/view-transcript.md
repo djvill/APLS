@@ -6,7 +6,7 @@ parent: How to use APLS
 has_children: yes
 has_toc: no
 nav_order: 20
-last_modified_date: 2026-11-01T16:15:16-05:00
+last_modified_date: 2026-11-02T09:36:07-05:00
 ---
 
 # {{ page.title }}
@@ -213,7 +213,7 @@ If you ever need to figure out where an utterance begins or ends, you can use th
 > When the transcription file is uploaded to APLS, the lines from the original transcript form the <span class="layer">utterance</span> layer.
 > Then, <span class="layer">turn</span>s are formed by combining <span class="layer">utterance</span>s from the same participant that are adjacent (i.e., don't have a pause between them).
 
-Elsewhere in APLS, turns and utterances show up in [anchoring searches]({{ '/doc/anchoring-searches#scope' | relative_url }}), [exporting search results]({{ '/doc/export-data#exporting-data-from-the-search-results-page' | relative_url }}), and [phrase layers]({{ '/doc/layer-typology#scope' | relative_url }}).
+Elsewhere in APLS, turns and utterances show up in [anchoring searches]({{ '/doc/anchoring-searches#scope' | relative_url }}), [exporting search results]({{ '/doc/export-data#exporting-matches' | relative_url }}), and [phrase layers]({{ '/doc/layer-typology#scope' | relative_url }}).
 
 
 ### Annotation tooltips
