@@ -2844,6 +2844,29 @@ screengrabs:
   width: width$window
   height: height$window - offset_y$address_bar_top - height$horizontal_scrollbar
 
+- screengrab: matches/dictionary-orthography.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Search for orthography=hobbies
+    - Go to the search results page
+    - Click Dictionary Export
+    - Open in Notepad
+    - Save
+
+- screengrab: matches/dictionary-orthography-phonemes.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Search for orthography=a|the
+    - Go to the search results page
+    - Select phonemes under Dictionary Export
+    - Click Dictionary Export
+    - Open txt in Notepad
+    - Save
+
 - screengrab: matches/overview_outlines.png
   instructions: See matches/overview.png
   in_path: matches/overview.png
@@ -3090,6 +3113,41 @@ screengrabs:
   offset_y: offset_y$address_bar_top
   width: width$window
   height: height$window - offset_y$address_bar_top
+
+- screengrab: matches/textgrid-segment-f.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Search segment f
+    - On matches page, select first 2 matches
+    - Click Utterance Export
+    - Open TextGrid in Praat
+    - Save
+
+- screengrab: matches/textgrid-segment-f-zoom.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Search segment f
+    - On matches page, select first 2 matches
+    - Click Utterance Export
+    - Open TextGrid in Praat
+    - Zoom into the word information
+    - Save
+
+- screengrab: matches/textgrid-segment-f-prefix.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Search segment f
+    - On matches page, select first 1 match
+    - Click Add prefixes to file names
+    - Click Utterance Export
+    - Open TextGrid in Praat
+    - Save
 
 - screengrab: transcript/matches.png
   instructions:
