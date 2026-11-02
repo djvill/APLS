@@ -5,7 +5,7 @@ permalink: /doc/export-data
 parent: How to use APLS
 nav_order: 60
 has_toc: no
-last_modified_date: 2026-11-02T09:22:40-05:00
+last_modified_date: 2026-11-02T09:29:41-05:00
 num_matches:
   segment_f: 17777
 ---
@@ -44,7 +44,7 @@ The <span class="apls-page">Search results</span> page allows you to:
 - [View matches in-context in their transcript](#viewing-matches-in-context-in-their-transcript)
 - [Export matches to `.csv`](#exporting-matches-to-csv)
 - [Export utterances containing matches](#exporting-utterances-containing-matches)
-- [Export audio excerpts containing matches](#exporting-audio-excerpts-containing-matches)
+- [Export utterance audio files containing matches](#exporting-utterance-audio-files-containing-matches)
 - [Export a list of matching words or annotations](#exporting-a-list-of-matching-words-or-annotations)
 
 ### Page layout {#search-results-page-layout}
@@ -61,7 +61,7 @@ Here's what the <span class="apls-page">Search results</span> page looks like wh
 - The <span class="keyterm">export menu</span> (highlighted in **green**{:.hl-3} above). This is where you can...
   - [Export matches to `.csv`](#exporting-matches-to-csv)
   - [Export utterances containing matches](#exporting-transcript-fragments-containing-matches)
-  - [Export audio excerpts containing matches](#exporting-audio-excerpts-containing-matches)
+  - [Export utterance audio files containing matches](#exporting-utterance-audio-files-containing-matches)
   - [Export a list of matching words or annotations](#exporting-a-list-of-matching-words-or-annotations)
 
 {: .note}
@@ -162,7 +162,7 @@ You can browse matches in the <span class="keyterm">match list</span>, which has
 As you can see, the match list displays each match (here, each instance of the word _hobbies_) on its own line.
 Each line consists of:
 - A <span class="keyterm">match checkbox</span> (highlighted in **red**{:.hl-1}).
-  - This allows you to select which matches you want to include in your exported [`.csv`](#exporting-matches-to-csv), [utterances](#exporting-transcript-fragments-containing-matches), or [utterance audio files](#exporting-audio-excerpts-containing-matches). By default, all are selected when you load the <span class="apls-page">Search results</span> page.
+  - This allows you to select which matches you want to include in your exported [`.csv`](#exporting-matches-to-csv), [utterances](#exporting-transcript-fragments-containing-matches), or [utterance audio files](#exporting-utterance-audio-files-containing-matches). By default, all are selected when you load the <span class="apls-page">Search results</span> page.
 - The <span class="keyterm">before-match context</span> (the first few highlighted in **blue**{:.hl-2}).
   - This displays the word immediately before the word(s) that match the search pattern.
 - The <span class="keyterm">match link</span> (the first few highlighted in **green**{:.hl-3}).
@@ -485,7 +485,7 @@ This can happen pretty easily; orthography's target icon is deselected by defaul
 However, if you search for a multi-word phrase and don't select an orthography target, it'll tag the first word as the target. Strange!
 {% endcomment %}
 
-## Exporting audio excerpts containing matches
+## Exporting utterance audio files containing matches
 
 Clicking the _Audio Export_ button will download `.wav` audio files for the <span class="layer">utterance</span> containing the matches you've [selected](#exporting-matches).
 If there are multiple `.wav` files to export, APLS will package them in a `.zip` folder.
