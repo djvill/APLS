@@ -5,7 +5,7 @@ permalink: /doc/search-other-layers
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 40
-last_modified_date: 2026-10-22T12:59:07-04:00
+last_modified_date: 2026-11-02T09:41:16-05:00
 ---
 
 # {{ page.title }}
@@ -19,6 +19,8 @@ On this page, we'll discuss the <span class="apls-page">Search</span> page's [la
 > In-depth descriptions of the different layers in APLS can be found in the [layer field guide]({{ '/doc/layer-field-guide' | relative_url }}).
 
 {% include page_toc.html collapsible=true %}
+
+{% comment %}TODO Add a section about how to know which layers you should search{% endcomment %}
 
 ## Selecting layers to search
 

@@ -5,7 +5,7 @@ permalink: /doc/search-complex-patterns
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 80
-last_modified_date: 2026-10-26T17:07:25-04:00
+last_modified_date: 2026-11-02T09:41:16-05:00
 ---
 
 # {{ page.title }}
@@ -26,6 +26,8 @@ Clicking {% include labbcat-icon.html src="add.svg" %} on the right side of the 
 {% include screengrab.html src="search/input-field-orthography2.png" %}
 
 The *followed immediately by* drop-down menu lets you choose whether the search should be the immediate next word, 1 word after the immediate next word, or 2 words after the immediate next word.
+
+{% comment %}TODO this breaks at <span class="layer">turn</span> boundaries, just like the context selector on the Search results page.{% endcomment %}
 
 You can make your pattern as wide as you need to conduct your search, and every additional pattern input works exactly like the initial pattern input for that layer.
 Clicking {% include labbcat-icon.html src="remove.svg" %} makes your search narrower by removing a word from your search pattern.

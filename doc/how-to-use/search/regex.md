@@ -5,7 +5,7 @@ permalink: /doc/regex
 parent: Searching the corpus
 grand_parent: How to use APLS
 nav_order: 30
-last_modified_date: 2026-11-02T09:36:07-05:00
+last_modified_date: 2026-11-02T09:41:16-05:00
 ---
 
 # {{ page.title }}
@@ -124,6 +124,8 @@ Inverted square brackets will still only match a single character, similar to no
 |---------|-------------|----------|
 | `do[^t]` | Any 3-letter word that starts with `do` and does _not_ end with `t` | <span class="goodex">doe</span> <span class="goodex">don</span><br> <span class="badex">do</span> <span class="badex">dot</span> <span class="badex">dotted</span>  |
 | `b[^eu]t`  | Any 3-letter word that starts with `b`, then any character _other than_ `e` or `u`, and ends with `t` | <span class="goodex">bot</span> <span class="goodex">bat</span> <span class="goodex">bit</span><br><span class="badex">bet</span> <span class="badex">but</span> <span class="badex">boat</span> <span class="badex">bots</span> |
+
+{% comment %}TODO mention that you might be able to (or might have to) use "doesn't match" instead{% endcomment %}
 
 ### Vertical pipe (`|`)
 
