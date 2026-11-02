@@ -4,7 +4,7 @@ contributors: [Dan Villarreal, Jack Rechsteiner]
 permalink: /doc/browse-transcripts
 parent: How to use APLS
 nav_order: 30
-last_modified_date: 2026-11-01T16:15:16-05:00
+last_modified_date: 2026-11-02T09:40:35-05:00
 ---
 
 # {{ page.title }} {#page-title}
@@ -359,7 +359,7 @@ Clicking on _Export Formatted_ once brings up options;
 clicking on _Export Formatted_ again exports the file.
 Here's what the options look like:
 
-{% include screengrab.html src="transcripts/export-formatted.png" %}
+{% include screengrab.html src="transcripts/export-formatted.png" layout=true %}
 
 Let's break down what we're looking at:
 

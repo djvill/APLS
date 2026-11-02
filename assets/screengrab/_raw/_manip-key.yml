@@ -604,6 +604,10 @@ screengrabs:
     - "`window.scrollTo(0,100); document.querySelector('html').style.backgroundImage = 'unset'`"
     - Click "Export Formatted"
     - Save
+  offset_x: offset_x$transcripts_export_formatted_left
+  offset_y: 260
+  width: width$transcripts_export_formatted
+  height: 725
 
 - screengrab: transcripts/export-formatted_outlines.png
   elements: [layer-picker]
