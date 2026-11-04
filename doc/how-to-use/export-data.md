@@ -5,7 +5,7 @@ permalink: /doc/export-data
 parent: How to use APLS
 nav_order: 60
 has_toc: no
-last_modified_date: 2026-11-02T09:29:41-05:00
+last_modified_date: 2026-11-04T14:39:36-05:00
 num_matches:
   segment_f: 17777
 ---
@@ -293,6 +293,7 @@ Each of these will be discussed below, but they have a few things in common:
 
 - You can click the _CSV/Utterance/Audio/Dictionary Export_ button to download matches using APLS's default options.
   - You can click the small ▼ button next to any of these buttons to open that export's <span class="keyterm">options menu</span>.
+  {% comment %}TODO change to "options panel". Also mention it above in a new subsection of "page layout" (like transcript and search) that includes screengrabs of all the option panels{% endcomment %}
 - For all but _Dictionary Export_, you can select which matches to download (or not) by selecting (or deselecting) <span class="keyterm">match checkboxes</span> in the [match list](#browsing-matches).
   - When you load the <span class="apls-page">Search results</span> page, it defaults to having all matches selected for export (even those that aren't showing). To select individual results, deselect the _Select all results_ checkbox---but note that in this case, only matches that are selected **and** showing will be included in the export.
 - _CSV Export_ and _Dictionary Export_ will always download a single file.
@@ -329,6 +330,7 @@ _Database title_, _APLS version_, _Search name_, _Match ID_, and _URL_ are alway
 - Layer picker: attribute prefixes
 - Layer picker: "Show export names"
 - "Include annotation start/end times" & relationship to peers; _(never)_ means the timing columns aren't even there
+- Difference between (e.g.) `orthography` and `Match orthography` columns, when search is wider than one word. (Doesn't apply to word-internal multi-segment match.)
 {% endcomment %}
 
 The [participant attributes]({{ '/doc/participant-attributes' | relative_url }}), [transcript attributes]({{ '/doc/transcript-attributes' | relative_url }}), and [layers]({{ '/doc/layer-field-guide' | relative_url }}) are described on their respective field guide pages.

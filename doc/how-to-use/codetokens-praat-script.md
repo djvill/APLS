@@ -4,7 +4,7 @@ permalink: /doc/codetokens-praat-script
 parent: Coding tokens
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2025-11-20T14:20:43-05:00
+last_modified_date: 2026-11-04T14:39:35-05:00
 ---
 
 # {{ page.title }}
@@ -15,7 +15,13 @@ One way to do auditory coding in APLS would be to [open each search result on th
 But we've created a better way: `CodeTokens.praat`.
 
 `CodeTokens.praat` is a program that runs within [Praat], a free program for phonetic analysis.
-It makes auditory coding much easier and faster by seamlessly [integrating with the APLS <span class="apls-page">Search results</span> page](#preparing-files-for-coding), playing tokens one-at-a-time, providing a [graphical user interface for selecting variants](#coding-screen), and [writing your codes to a CSV file](#after-coding-is-done) that can then be imported into a program like Microsoft Excel or R for statistical modeling and/or data visualization.
+It makes auditory coding much easier and faster by:
+- Seamlessly [integrating with the APLS <span class="apls-page">Search results</span> page](#preparing-files-for-coding)
+- Presenting tokens one-at-a-time for coding
+- Providing a [graphical user interface for selecting variants](#coding-screen), and
+- [Writing your codes to a CSV file](#after-coding-is-done).
+
+The resulting CSV file can then be imported into a program like Microsoft Excel or R for statistical modeling and/or data visualization.
 
 {% include page_toc.html collapsible=true %}
 
@@ -32,9 +38,6 @@ You only need to complete these steps once per computer.
 
 ## Preparing files for coding
 
-We'll use a simple example for demonstration purposes: the pronounciation of _the_ with a full [i] vowel vs. a reduced [ə] vowel.
-To make this a manageable dataset, we'll only look at tokens from a single short transcript, `CB01pairs.eaf`.
-
 1. Search for tokens on the <span class="apls-page">Search</span> page.
 1. On the <span class="apls-page">Search results</span> page:
    1. Open the options panel for _CSV Export_
@@ -46,13 +49,17 @@ To make this a manageable dataset, we'll only look at tokens from a single short
    1. Click _Audio Export_
       - This will download a `.zip` folder with audio files, one for each <span class="layer">utterance</span> that contains a search result
 1. Unzip the two `.zip` folders you just downloaded
-1. Back on the <span class="apls-page">Search results</span> page, copy the search name from the title at the top of the page.
+1. Back on the <span class="apls-page">Search results</span> page, copy the <span class="keyterm">search name</span> from [the top of the page]({{ '/doc/export-data#viewing-metadata-on-your-search' | relative_url }}).
 
 {: .note .no-collapse}
 > By default, `CodeTokens.praat` looks for these files in your Downloads folder.
 > If you download them to a different folder, change the `Input folder` setting on the [basic settings window](#basic-settings)
 
-For the example search, here's what the exported CSV looks like:
+We'll use a simple example for demonstration purposes: the pronounciation of _the_ with a full [i] vowel vs. a reduced [ə] vowel.
+To make this a manageable dataset, we'll only look at tokens from a single short transcript, `CB01pairs.eaf`.
+We'll search the <span class="layer">orthography</span> layer for _the_.
+
+Here's what the exported CSV looks like:
 
 {% include screengrab.html src="matches/csv-pre-coding.png" %}
 
@@ -165,7 +172,7 @@ Clicking _Continue_ on either window will load the first token's [coding screen]
 
 - `Search name`
   - The search name, which you can get from
-    - The title at the top of the <span class="keyterm">Search results</span> page, or
+    - The title at the top of the <span class="apls-page">Search results</span> page, or
     - The `SearchName` column in the search results CSV you exported from APLS
   - `CodeTokens.praat` uses this to find the files you downloaded from APLS
   - **Cannot be blank**. If this is blank, `CodeTokens.praat` will display an error message and exit
@@ -225,5 +232,35 @@ Clicking _Continue_ on either window will load the first token's [coding screen]
 - `Time between autoplays`
   - Time buffer (in seconds) between autoplays when `CodeTokens.praat` loads the coding screen
   - This option is hidden if `Number of autoplays` is set to 0 or 1 on the [basic settings window](#basic-settings)
+
+
+## Coding non-APLS data
+
+You can use `CodeTokens.praat` to code any linguistic data---it doesn't need to be from APLS!
+(`CodeTokens.praat` should work "off the shelf" for any other [LaBB-CAT] corpus.)
+Above, we claimed that:
+
+> `CodeTokens.praat` makes auditory coding much easier and faster by:
+> - Seamlessly [integrating with the APLS <span class="apls-page">Search results</span> page](#preparing-files-for-coding)
+> - Presenting tokens one-at-a-time for coding
+> - Providing a [graphical user interface for selecting variants](#coding-screen), and
+> - [Writing your codes to a CSV file](#after-coding-is-done).
+
+The only LaBB-CAT-specific feature is the first one, integrating with the <span class="apls-page">Search results</span> page.
+Specifically, this script looks for a CSV file, TextGrids, and audio files that are linked to one another:
+
+- The CSV file's `Transcript`, `Line`, and `LineEnd` columns help identify which TextGrid and audio file corresponds to each token.
+- The CSV file's `Line`, `LineEnd`, `word start`, and `word end` columns help identify the location of the token within the TextGrid/audio.
+  - `word start` and `word end` are relative to the start of the transcript, so `Line` is subtracted from them to make them relative to the start of the utterance (which provides the token's timestamp **within** the TextGrid/audio).
+- The TextGrids and audio files use a systematic naming scheme so it's easy to go from CSV columns to file names
+  - For APLS, it's <code><strong>&lt;<em>transcript name minus .eaf</em>&gt;</strong>__<strong>&lt;<em>Line</em>&gt;</strong>-<strong>&lt;<em>LineEnd</em>&gt;</strong></code>. Times are always out to 3 decimal places.
+    - When Praat reads these files, it changes `.` to `_`, so you have to account for that.
+
+If you can replicate these conditions with your own files, then you should be able to use `CodeTokens.praat` with any data!
+
+{: .note}
+> Another way that this script integrates nicely with APLS/LaBB-CAT is that the names of the CSV file, TextGrid folder, and audio folder can be predictably identified from the search name, which means users don't have to wade through file systems.
+> The search-name-to-file-name transformation is modeled after how [LaBB-CAT](https://nzilbb.github.io/ag/apidocs/nzilbb/util/IO.html#SafeFileNameUrl(java.lang.String)) does it.
+> While this is a useful feature, it is not strictly required if you want to use the script for your own data.
 
 {% include linklist.html %}

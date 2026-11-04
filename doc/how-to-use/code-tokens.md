@@ -4,7 +4,7 @@ permalink: /doc/code-tokens
 parent: How to use APLS
 nav_order: 65
 has_toc: false
-last_modified_date: 2026-11-02T09:36:06-05:00
+last_modified_date: 2026-11-04T14:39:35-05:00
 ---
 
 # {{ page.title }}
@@ -43,10 +43,18 @@ The coding (and data analysis) workflow usually looks something like this:
    - This can take some trial and error!
 1. [Export search results to CSV]({{ '/doc/export-data#exporting-matches-to-csv' | relative_url }}).
    - If [coding by listening to audio](#coding-tokens-by-listening-to-audio), export [utterances as Praat TextGrids]({{ '/doc/export-data#exporting-utterances-containing-matches' | relative_url }}) and [audio files]({{ '/doc/export-data#exporting-utterance-audio-files-containing-matches' | relative_url }}) as well.
-1. Enter codes in a new CSV column.
+1. If needed, enter codes in a new CSV column.
    - CSVs can be read and edited in spreadsheet programs like Microsoft Excel, Numbers for Mac, or Google Sheets.
    - If coding by listening to audio, you can use the [`CodeTokens.praat` Praat script](#codetokens_praat) to make this much faster.
-1. If needed, [code predictors](#coding-predictors) (aka independent variable(s) or constraints) in new CSV column(s).
+1. If needed, [code predictors](#coding-predictors) (aka independent variables or constraints) in new CSV columns.
+   
+   At this point, you should have a CSV file that has:
+   - One row per token of the variable you're interested in
+   - One column with variant codes
+   - One column per predictor you want to use in your analysis
+   - Any other columns you want
+   
+   This will enable you to:
 1. Use a program like Excel or R for statistical modeling and/or data visualization.
 
 
@@ -64,7 +72,6 @@ With these variables, the tricky thing isn't coding, it's figuring out which for
 For example, if you're investigating English future-tense variation (_will_ vs. _going to_ vs. _gonna_), you'll want to exclude forms that aren't in the future tense (like "a strong will" or "going to the store").
 In this particular example, you can use the <span class="layer">part_of_speech</span> layer to only include _will_ tokens that are modal verbs (<span class="layer">part_of_speech</span> `MD`) and _going to_ tokens where the _to_ is an infinitival marker (<span class="layer">part_of_speech</span> `TO`).
 In other situations, you might have to consult the [context of the words in the transcript](#coding-tokens-by-reading-context) to figure out which tokens to include or exclude.
-
 
 ### Not for phonological variables
 
@@ -93,6 +100,21 @@ While this "phonemic, not phonetic" principle may seem inconvenient, it has seve
 - <!-- Representing narrow transcriptions would require a different notation system than DISC -->
 {% endcomment %}
 
+### User-contributed codes
+
+{% assign user_contrib = site.layers | where_exp: "item", "item.synced.project == 'user_contrib'" %}
+
+APLS currently contains {{ user_contrib.size }} layer{% if user_contrib.size > 1 %}s{% endif %} that consist{% if user_contrib.size == 1 %}s{% endif %} of user-contributed annotations: {% for layer in user_contrib -%}
+<span class="layer">{{ layer.path | remove: "_layers/" | remove: ".md" }}</span>
+{%- if forloop.length == 2 and forloop.rindex == 1 %} and {% endif -%}
+{%- if forloop.length > 2 and forloop.rindex > 1 %}, {% endif -%}
+{%- if forloop.length > 2 and forloop.rindex == 1 %}, and {% endif -%}
+{%- endfor %}.
+{% if user_contrib.size > 1 %}These layers{% else %}This layer{% endif %} can be found in the `user_contrib` [project]({{ '/doc/layer-typology#project' | relative_url }}).
+However, don't just take these codes at face value;
+they may represent different decisions than you (or other researchers) would have made about which tokens to include in the variable context, how many variants there are, coding criteria, and even the codes of individual tokens.
+If you want to use a user-contributed layer, carefully read its description in the layer field guide (linked above), and consider recoding a randomly selected subset of codes to check your agreement with the original coder(s).
+
 ## Coding tokens by reading context
 
 In this scenario, coding is done manually by looking at the context of the words in the transcript.
@@ -100,13 +122,10 @@ In the previous scenario, the codes come from the **form** of the token (that is
 in this scenario, the codes come from the **meaning or function** of the token.
 This works well for variables such as _like_, which can be a verb on its own ("I would like that"), part of the quotative verb _be like_ ("she was like, 'what do you mean?'"), a preposition ("things like that"), a subordinating conjunction ("like I said"), or a discourse particle ("my like role model").
 
-On the <span class="apls-page">Search results</span> page, you can use the context selector to view the entire text of the <span class="layer">utterance</span> that contains each token.
-Here's what that looks like for a simple search for <span class="layer">orthography</span> `like`:
+On the <span class="apls-page">Search results</span> page, you can use the [context selector]({{ '/doc/export-data#context-selector' | relative_url }}) to view the entire text of the <span class="layer">utterance</span> that contains each token.
+Here's what that looks like for a simple search for `like` on the <span class="layer">orthography</span> layer (with the _Only include matches from the main participant in a transcript_ [match option]({{ '/doc/search-filters-and-options#match-options' | relative_url }}) selected):
 
 {% include screengrab.html src="matches/context-utterance.png" %}
-
-{: .note}
-> This search also uses the _Only include matches from the main participant in a transcript_ [search option]({{ '/doc/search-filters-and-options#search-options' | relative_url }}).
 
 Then you can enter codes in a new column in your results CSV file.
 If you're using Windows, you can use [Snap](https://support.microsoft.com/en-us/windows/snap-your-windows-885a9b1e-a983-a3b1-16cd-c531795e6241) to put your browser and CSV file side-by-side:
@@ -116,6 +135,10 @@ If you're using Windows, you can use [Snap](https://support.microsoft.com/en-us/
 You might also find it convenient to hide columns in the CSV file ([Excel instructions](https://support.microsoft.com/en-us/office/hide-or-show-rows-or-columns-659c2cad-802e-44ee-a614-dde8443579f8)) so you can make sure you're coding the correct row:
 
 {% include screengrab.html src="matches/coding-side-by-side-hide.png" %}
+
+{: .note}
+> Don't delete columns---you might want them later!
+> Hide them instead.
 
 Since the `Before Match`, `Text`, and `After Match` columns show the same search context that's on the <span class="apls-page">Search results</span> page, you can use only the CSV file if you don't want to use multiple windows.
 This can be useful if you have a lot of tokens to code and can't count on internet access the whole time.
@@ -133,8 +156,8 @@ Here's what it looks like in Excel when you hide all columns except those three 
 
 In some cases, you may need more context than is available on the <span class="apls-page">Search results</span> page or in the `Before Match`/`After Match` CSV columns.
 For example, the third _like_ search result is ambiguous without knowing what comes after "like at home here".
-Clicking on a search result on the <span class="apls-page">Search results</span> page will open the <span class="apls-page">Transcript</span> page in a new tab and highlight/scroll to that token.
-Here's what it looks like when you click the third _like_ search result:
+Clicking on a <span class="keyterm">match link</span> on the <span class="apls-page">Search results</span> page will open the <span class="apls-page">Transcript</span> page in a new tab and highlight/scroll to that token.
+Here's what it looks like when you click the third _like_ match link:
 
 {% include screengrab.html src="transcript/matches.png" %}
 
@@ -145,9 +168,11 @@ If you're working with a CSV, you can access these links in the `URL` column.
 {: .under-the-hood}
 > Like on the <span class="apls-page">Search results</span> page, the CSV `URL` links open the <span class="apls-page">Transcript</span> page, scroll to that token, and highlight it in yellow.
 > However, other tokens aren't highlighted in green.
-> This is because highlighting other tokens requires APLS to save stored data on [search tasks](https://nzilbb.github.io/labbcat-server/apidocs/nzilbb/labbcat/server/task/Task.html).
-> Once a user closes the <span class="apls-page">Search</span> or <span class="apls-page">Search results</span> page, APLS cleans out the stored search task data to save space.
+> This is because of the same reason that [the <span class="apls-page">Search results</span> page can't be permalinked]({{ '/doc/export-data#the-search-results-page-cant-be-permalinked' | relative_url }}).
+> Highlighting other tokens requires APLS to save stored data on <span class="keyterm">search tasks</span>, and once a user closes the <span class="apls-page">Search</span> or <span class="apls-page">Search results</span> page, APLS cleans out the stored search task data to save server space.
 
+Occasionally, even reading tokens on the <span class="apls-page">Transcript</span> page may not be enough to tell the difference between two functions of _like_, and you need to hear the speaker's intonation and speech rhythm to code a token.
+In that case, you can listen to the token in context by playing the utterance audio from the [word menu]({{ '/doc/view-transcript#listening-to-the-transcript' | relative_url }}).
 
 ## Coding tokens by listening to audio
 
@@ -162,6 +187,7 @@ But we've created a faster way: `CodeTokens.praat`.
 `CodeTokens.praat` is a program (running within [Praat]) that makes coding faster and easier by seamlessly integrating with the APLS <span class="apls-page">Search results</span> page, playing tokens one-at-a-time, providing a graphical user interface for selecting variants, and writing your codes to a CSV file:
 
 {% include screengrab.html src="code-tokens/coding-screen.png" %}
+{% comment %}TODO make this a gif{% endcomment %}
 
 To learn more, visit the [`CodeTokens.praat` documentation page]({{ '/doc/codetokens-praat-script' | relative_url }}).
 
@@ -173,10 +199,12 @@ The same token-coding scenarios discussed above apply to coding predictors (aka 
 - Coding predictors by [extracting annotations](#coding-tokens-by-extracting-annotations). Works well when the predictor can come:
   - Directly from annotations on an APLS layer (like <span class="layer">frequency_in_corpus</span>) or attribute (like <span class="participant-attr">gender</span>)
   - From relabeled annotations (like providing nicer labels for <span class="layer">stress</span> markers or <span class="layer">part_of_speech</span> tags)
-  - From categorized annotations (like categorizing <span class="layer">morphemes</span> annotations into `past tense` vs. `non-past tense`)
+  - From categorized annotations (like categorizing <span class="layer">morphemes</span> annotations into `past tense` vs. `non-past tense`, or putting <span class="layer">speech_rate</span> annotations into bins like `fast`, `medium`, and `slow`)
   
   {: .note}
-  > Unlike coding tokens, this scenario can apply to phonological predictors, as long as the predictor is defined on the level of [phonemes rather than surface representations](#not-for-phonological-variables) (like the length of an [underlying] consonant cluster).
+  > Unlike coding tokens, this scenario **can** apply to phonological predictors, as long as the predictor is defined on the level of [phonemes rather than surface representations](#not-for-phonological-variables).
+  > For example, in American English, the vowel /u/ (as in _goose_) is often pronounced with the tongue further forward in the mouth when the preceding sound is a coronal consonant like /t/ than a non-coronal consonant like /p/.
+  > You can get this information by categorizing <span class="layer">prec_segment</span> annotations into `coronal` vs. `non-coronal`.
   
 - Coding predictors by [reading context](#coding-tokens-by-reading-context). Works well for predictors that are difficult to extract from APLS annotations, on the level of:
   - Discourse (like topic or [stance](https://doi.org/10.1093/acprof:oso/9780195331646.003.0008)) <!-- Alternatively https://web.stanford.edu/~eckert/PDF/kiesling2009.pdf -->
