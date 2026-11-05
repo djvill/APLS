@@ -4,7 +4,7 @@ permalink: /doc/code-tokens
 parent: How to use APLS
 nav_order: 65
 has_toc: false
-last_modified_date: 2026-11-04T14:39:35-05:00
+last_modified_date: 2026-11-05T16:16:56-05:00
 ---
 
 # {{ page.title }}
@@ -62,16 +62,28 @@ The coding (and data analysis) workflow usually looks something like this:
 
 In this scenario, annotations that are already in APLS provide the codes.
 This works well for many lexical variables (like _slippy_ vs. _slippery_), morphological variables (like _don't_ vs. _doesn't_), and syntactic variables (like _will_ vs. _going to_ vs. _gonna_).
-In each of those cases, you can export annotations on the <span class="layer">orthography</span> layer.
+In each of those cases, you can export annotations that are on the <span class="layer">orthography</span> layer.
+
+{: .note}
+> If you want to use <span class="layer">orthography</span> annotations for your codes, consult the [APLS transcription convention]({{ '/doc/transcription-convention#spelling' | relative_url }}) to understand which distinctions the <span class="layer">orthography</span> layer does or doesn't make.
+> For example, transcribers were permitted to use some [colloquial spellings]({{ '/doc/transcription-convention#colloq-spellings' | relative_url }}), such as _gonna_;
+> as a result, you can extract _will_ vs. _going to_ vs. _gonna_ codes from <span class="layer">orthography</span> annotations.
+> However, transcribers were [**not** permitted]({{ '/doc/transcription-convention#dict-form' | relative_url }}) to use "eye dialect" spellings like _warsh_ or _jumpin'_, so you can't get those distinctions from <span class="layer">orthography</span> annotations.
 
 In some cases, you still might need to categorize or relabel exported annotations into variants in order to get your codes.
 For example, if you're looking at a set of "Pittsburghese" lexical items, you might need to create a new CSV column that categorizes some <span class="layer">orthography</span> annotations as `Pittsburgh` (such as _slippy_, _nebby_, _sweeper_) and others as `non-Pittsburgh` (such as _slippery_, _nosey_, _vacuum_).
 <!-- Easier to do if you define a formula in Excel or use a program like R -->
 
-With these variables, the tricky thing isn't coding, it's figuring out which forms are actual tokens of the variable vs. unrelated forms, and encoding that in your search.
+With these variables, the tricky thing isn't coding, it's figuring out which forms are actual tokens of the variable vs. unrelated forms.
+This description of which forms count as tokens of the variable is known as the <span class="keyterm">variable context</span> or envelope of variation.
+In some cases, you can encode the variable context in your search pattern.
 For example, if you're investigating English future-tense variation (_will_ vs. _going to_ vs. _gonna_), you'll want to exclude forms that aren't in the future tense (like "a strong will" or "going to the store").
 In this particular example, you can use the <span class="layer">part_of_speech</span> layer to only include _will_ tokens that are modal verbs (<span class="layer">part_of_speech</span> `MD`) and _going to_ tokens where the _to_ is an infinitival marker (<span class="layer">part_of_speech</span> `TO`).
-In other situations, you might have to consult the [context of the words in the transcript](#coding-tokens-by-reading-context) to figure out which tokens to include or exclude.
+
+In other situations, you might have to consult the [context of the words in the transcript](#coding-tokens-by-reading-context) to manually include or exclude matches.
+For example, let's say you're investigating variation in how speakers mark 3rd-person singular present-tense verbs (such as _he wants_ vs. _he want_).
+For this variable, tokens of _want_ with non-3rd-person-singular subjects (like _you want_) are outside of the variable context, because these don't vary with _wants_ (that is, speakers who say _he want_ don't also say _you wants_).
+Because APLS doesn't currently have a layer that encodes the subject of a verb, you'll need to read the transcript to see which tokens of _want_ actually have a 3rd-person singular subject.
 
 ### Not for phonological variables
 
