@@ -1,21 +1,20 @@
 /* Add colored styling to links */
 a:not([class]) {
-
-  &:hover {
-		color: $link-hover-color;
-    text-decoration-color: $link-underline-hover-color;
-  }
-	
 	code {
 		text-decoration: underline;
 		text-decoration-color: $code-link-underline-color;
 		text-underline-offset: 0.12em;
-		
-		&:hover {
+	}
+
+  &:hover {
+		color: $link-hover-color;
+    text-decoration-color: $link-underline-hover-color;
+
+    code {
 			color: $code-link-hover-color;
 			text-decoration-color: $link-underline-hover-color;
-		}
-	}
+    }
+  }
 }
 
 /* Special navigation styling */
