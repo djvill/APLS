@@ -3206,6 +3206,100 @@ screengrabs:
     - Hide all columns before Before Match and between After Match and Function of like
     - Save
 
+- screengrab: code-tokens/csv-pre-relabeling-categorizing.png
+  instructions:
+    - Log in as test-student
+    - Set browser zoom to 100%
+    - Load https://apls.pitt.edu/labbcat/search
+    - Select main participant only
+    - Search orthography for slippy|nebby|sweeper|slippery|nosey|vacuum
+    - Export CSV with education, participant speech_rate and speech_rate selected
+    - Open CSV in Excel
+    - Save
+
+- screengrab: code-tokens/csv-new-column-o.png
+  instructions:
+    - "**See code-tokens/csv-pre-relabeling-categorizing.png**"
+    - Add a new blank column to the right of participant_education
+    - Put education_labeled in cell O1
+    - Highlight O1
+    - Save
+
+- screengrab: code-tokens/csv-hide-columns.png
+  instructions:
+    - "**See code-tokens/csv-new-column-o.png**"
+    - Hide all but columns F, N, O
+    - Resize columns to fit
+    - Save
+
+- screengrab: code-tokens/csv-relabel-formula-1.png
+  instructions:
+    - "**See code-tokens/csv-hide-columns.png**"
+    - In cell O2, type =SWITCH(N2, "HS", "high school", "BA", "undergraduate", "> BA", "graduate", "") but don't hit Enter
+    - Save
+
+- screengrab: code-tokens/csv-relabel-formula-2.png
+  instructions:
+    - "**See code-tokens/csv-relabel-formula-1.png**"
+    - Press Enter
+    - Highlight O2
+    - Save
+
+- screengrab: code-tokens/csv-relabel-formula-3.png
+  instructions:
+    - "**See code-tokens/csv-relabel-formula-2.png**"
+    - Double-click fill handle
+    - Save
+
+- screengrab: code-tokens/csv-just-value.png
+  instructions:
+    - "**See code-tokens/csv-relabel-formula-3.png**"
+    - Save CSV file, close, and reopen
+    - Highlight O2
+    - Save
+
+- screengrab: code-tokens/csv-categorize-formula-1.png
+  instructions:
+    - "**See code-tokens/csv-just-value.png**"
+    - Scroll so only column U is visible
+    - Enter word_localness in V1
+    - Fit U & V to width
+    - In V2, type =SWITCH(U2, "slippy", "Pittsburgh", "nebby", "Pittsburgh", "sweeper", "Pittsburgh", "slippery", "non-Pittsburgh", "nosey", "non-Pittsburgh", "vacuum", "non-Pittsburgh", "") but don't hit Enter
+    - Save
+
+- screengrab: code-tokens/csv-categorize-formula-2.png
+  instructions:
+    - "**See code-tokens/csv-categorize-formula-1.png**"
+    - Press Enter
+    - Double-click fill handle
+    - Save
+
+- screengrab: code-tokens/csv-categorize-formula-3.png
+  instructions:
+    - "**See code-tokens/csv-categorize-formula-2.png**"
+    - Add a new blank column to the right of speech_rate
+    - Put relative_speech_rate in cell R1
+    - Hide all but columns F, P, Q, R
+    - Resize columns to fit
+    - In R2, enter =IF(Q2 > P2, "fast", "slow"), but don't hit Enter
+    - Save
+
+- screengrab: code-tokens/csv-categorize-formula-4.png
+  instructions:
+    - "**See code-tokens/csv-categorize-formula-3.png**"
+    - Press Enter
+    - Double-click fill handle
+    - Save
+
+- screengrab: code-tokens/csv-categorize-formula-5.png
+  instructions:
+    - "**See code-tokens/csv-categorize-formula-4.png**"
+    - In R2, enter =IF(ISBLANK(Q2), "", IF(Q2 > P2, "fast", "slow"))
+    - Press Enter
+    - Double-click fill handle
+    - Double-click R15
+    - Save
+
 - screengrab: matches/orthography-the.png
   instructions:
     - Log in as test-student

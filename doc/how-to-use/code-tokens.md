@@ -4,7 +4,7 @@ permalink: /doc/code-tokens
 parent: How to use APLS
 nav_order: 65
 has_toc: false
-last_modified_date: 2026-11-05T16:16:56-05:00
+last_modified_date: 2026-11-06T16:00:25-05:00
 ---
 
 # {{ page.title }}
@@ -20,6 +20,7 @@ Fortunately, APLS makes coding much easier and faster.
 On this page, we'll discuss three common coding scenarios:
 
 - Variables for which codes can be [extracted from annotations](#coding-tokens-by-extracting-annotations) without you needing to manually code tokens
+  - In some cases, you may need to [categorize or relabel annotations](#categorizing-and-relabeling-annotations)
 - Variables that can be coded based on the [text of the transcript](#coding-tokens-by-reading-context) alone
 - Variables for which you need to [listen to transcript audio](#coding-tokens-by-listening-to-audio) in order to code them
   
@@ -72,7 +73,7 @@ In each of those cases, you can export annotations that are on the <span class="
 
 In some cases, you still might need to categorize or relabel exported annotations into variants in order to get your codes.
 For example, if you're looking at a set of "Pittsburghese" lexical items, you might need to create a new CSV column that categorizes some <span class="layer">orthography</span> annotations as `Pittsburgh` (such as _slippy_, _nebby_, _sweeper_) and others as `non-Pittsburgh` (such as _slippery_, _nosey_, _vacuum_).
-<!-- Easier to do if you define a formula in Excel or use a program like R -->
+This is easier to do if you use a formula in a spreadsheet program like Excel or a programming language like R, as [discussed below](#categorizing-and-relabeling-annotations).
 
 With these variables, the tricky thing isn't coding, it's figuring out which forms are actual tokens of the variable vs. unrelated forms.
 This description of which forms count as tokens of the variable is known as the <span class="keyterm">variable context</span> or envelope of variation.
@@ -227,5 +228,128 @@ The same token-coding scenarios discussed above apply to coding predictors (aka 
   - Discourse (like whether a speaker is being sarcastic)
 - Measuring predictors by [extracting acoustic properties]({{ '/doc/extract-acoustics' | relative_url }}) of each token. Works well for measurable predictors like pitch
 
+## Categorizing and relabeling annotations
+
+As mentioned above, some variables or predictors can be coded by extracting annotations directly from APLS;
+while some of these can be used as-is, others need to be categorized or relabeled.
+Here are some examples:
+
+- Categorizing: Labeling <span class="layer">orthography</span> annotations as either `Pittsburgh` (such as _slippy_, _nebby_, _sweeper_) or `non-Pittsburgh` (such as _slippery_, _nosey_, _vacuum_)
+- Categorizing: Putting <span class="layer">speech_rate</span> annotations into bins like `fast` and `slow`
+- Relabeling: Replacing <span class="participant-attr">education</span> annotations (such as `HS`, `BA`, and `> BA`) with longer descriptions (such as `high school`, `undergraduate`, and `graduate`).
+
+All of these tasks can be accomplished more quickly and easily with a spreadsheet program like Excel or a programming language like R.
+
+To illustrate these processes, we'll search the <span class="layer">orthography</span> layer for the pattern `slippy|nebby|sweeper|slippery|nosey|vacuum`, with the _Only include matches from the main participant in a transcript_ match option selected.
+Then we'll export the CSV with all pre-selected metadata fields/attributes/layers, plus <span class="participant-attr">education</span>, participant <span class="participant-attr">speech_rate</span>, and phrase <span class="layer">speech_rate</span>.
+Here's what that CSV looks like in Microsoft Excel:
+
+{% include screengrab.html src="code-tokens/csv-pre-relabeling-categorizing.png" %}
+
+{: .note}
+> We'll demonstrate these relabeling and categorizing steps in Microsoft Excel, but the steps are very similar in other spreadsheet programs.
+> In particular, the Excel functions that we describe (`SWITCH`, `IF`, and `ISBLANK`) all exist in Google Sheets and Numbers for Mac.
+
+### Relabeling annotations
+
+To relabel the `participant_education` column (column `N` in the above screenshot), we'll first add a new column to its right.
+In Excel, you can click on the column header `O`, then press either `Ctrl Shift +` (Windows) or `Cmd Shift +` (Mac) to add a new blank column after `participant_education`.
+We'll add a new column name in cell `O1`: `education_labeled`.
+Here's what that looks like:
+
+{% include screengrab.html src="code-tokens/csv-new-column-o.png" %}
+
+At this point, we'll also [hide columns](https://support.microsoft.com/en-us/office/hide-or-show-rows-or-columns-659c2cad-802e-44ee-a614-dde8443579f8): all but `Speaker`, `participant_education`, and `education_labeled`.
+This is just for demonstration purposes;
+you don't have to do this when you relabel or categorize columns.
+Here's what that looks like:
+
+{% include screengrab.html src="code-tokens/csv-hide-columns.png" %}
+
+Then we can use a [formula](https://support.microsoft.com/en-us/excel/get-started/overview-of-formulas-in-excel) to tell Excel how to fill in the values of the new `education_labeled` column.
+In particular, we'll tell the [`SWITCH` function](https://support.microsoft.com/en-us/excel/functions/switch-function) to look in the `participant_education` column and how to relabel the codes in that column.
+Here's what it looks like if you select cell `O2` and type `=SWITCH(N2, "HS", "high school", "BA", "undergraduate", "> BA", "graduate", "")`:
+
+{% include screengrab.html src="code-tokens/csv-relabel-formula-1.png" %}
+
+As you can see, cell `N2` is highlighted in blue because it's being referred to in the formula.
+If you press `Enter`/`Return`, Excel will evaluate the formula in cell `O2`, returning `undergraduate`:
+
+{% include screengrab.html src="code-tokens/csv-relabel-formula-2.png" %}
+
+As you can see, cell `O2` shows `undergraduate`;
+when `O2` is highlighted, the formula bar (above the column headers) shows the `=SWITCH(...` formula.
+You can edit this formula as needed and press `Enter`/`Return` to have Excel re-evaluate it.
+
+If you select `O2` again and double-click the small square in the bottom-right corner (the [fill handle](https://www.datacamp.com/tutorial/fill-handle-excel)), it will apply this formula to the rest of the cells in the column:
+
+{% include screengrab.html src="code-tokens/csv-relabel-formula-3.png" %}
+{% comment %}TODO retake this after double-clicking O3 to show that the formula has automatically adjusted the row. Or maybe don't, because it's obvious that the formula does what we expect in that regard!{% endcomment %}
+
+{: .note .no-collapse}
+> While you can use formulas to edit CSV files while Excel is open, only the evaluated **values** are saved, **not the formulas**.
+> As a result, if you close Excel and reopen the CSV file, you'll only be able to see the values.
+> For example, cell `O2` now shows just `undergraduate` in both the cell and the formula bar:
+>
+> {% include screengrab.html src="code-tokens/csv-just-value.png" %}
+>
+> If you want to save the formulas as well as the values, do one of the following:
+> - Save the CSV file as an `.xlsx` file instead, which preserves formulas.
+>   - If you want to [re-upload the file to APLS]({{ '/doc/extract-with-csv' | relative_url }}), you'll need to convert it back to CSV.
+> - Keep a "README" file on your computer, along with the other files for your project, that describes the steps needed to reproduce your data preparation and analysis.
+>   - In our opinion, this is the better option! If you have two files, both named `results`, it's easy to lose track of which one is the "real" one. Always remember [your most important collaborator](https://statmodeling.stat.columbia.edu/2014/12/31/closest-collaborator-cant-talk/).
+
+### Categorizing annotations
+
+Now, let's categorize <span class="layer">orthography</span> annotations as either `Pittsburgh` (such as _slippy_, _nebby_, _sweeper_) or `non-Pittsburgh` (such as _slippery_, _nosey_, _vacuum_) in a new `word_localness` column.
+Like we did with [relabeling](#relabeling-annotations-in-excel) <span class="participant-attr">education</span>, we can use the `SWITCH` function.
+Here's what it looks like if you select `V2` and type `=SWITCH(U2, "slippy", "Pittsburgh", "nebby", "Pittsburgh", "sweeper", "Pittsburgh", "slippery", "non-Pittsburgh", "nosey", "non-Pittsburgh", "vacuum", "non-Pittsburgh", "")`:
+
+{% include screengrab.html src="code-tokens/csv-categorize-formula-1.png" %}
+
+And here's what it looks like if we press `Enter`/`Return`, then double-click the fill handle to apply the formula to the rest of the column:
+
+{% include screengrab.html src="code-tokens/csv-categorize-formula-2.png" %}
+
+Another example of categorizing is taking continuous measurements from a [numeric layer]({{ '/doc/layer-typology#data-type' | relative_url }}) and putting them into a smaller number of categories (also called "binning").
+Sometimes, binning a continuous measure can be useful for analyzing and/or visualizing patterns in data.
+In this case, we'll create a `relative_speech_rate` column by comparing the <span class="layer">speech_rate</span> of the <span class="layer">utterance</span> in which each token was found to the participant's overall <span class="participant-attr">speech_rate</span> across all their utterances.
+If the utterance <span class="layer">speech_rate</span> is greater (faster) than the participant's overall <span class="participant-attr">speech_rate</span>, we'll say the `relative_speech_rate` is `fast`;
+otherwise, we'll say it's `slow`.
+
+First, we'll create a new `relative_speech_rate` column to the right of `speech_rate`.
+Then, we'll create a formula using the [`IF` function](https://support.microsoft.com/en-us/excel/functions/if-function), which fills in one of two values based on a true-false statement (one value if the statement is true, the other if it's false).
+Specifically, we'll select cell `R2` and type `=IF(Q2 > P2, "fast", "slow")`:
+
+{% include screengrab.html src="code-tokens/csv-categorize-formula-3.png" %}
+
+As you can see, Excel is using two different colors to highlight the two cells that the formula refers to: `P2` and `Q2`.
+
+Here's what it looks like if we press `Enter`/`Return`, then double-click the fill handle to apply the formula to the rest of the column:
+
+{% include screengrab.html src="code-tokens/csv-categorize-formula-4.png" %}
+
+<!-- In row 13, 4.7855 is fast for CB06, but would've been slow for CB01. This is actually pretty useful; we want to capture speech rate relative to the speaker's baseline. -->
+
+However, we've got a bit of a problem here.
+The token in row `10` is being marked as `slow` even though there's no `speech_rate` in cell `Q10`.
+This is because the statement "this token's `speech_rate` is greater than its `participant_speech_rate`" (`Q10 > P10`) is false---even though the **reason** it's false is that this token doesn't **have** a `speech_rate`.
+In other words, Excel doesn't have the situational awareness to know that the comparison `Q10 > P10` is meaningless because `Q10` is blank.
+
+{: .note}
+> As a [segment-dependent layer]({{ '/doc/layer-typology#segment-dependency' | relative_url }}, <span class="layer">speech_rate</span> has missing annotations for any utterance without <span class="layer">segment</span> annotations.
+
+To deal with blanks, we need Excel to compare `speech_rate` to `participant_speech_rate` only if `speech_rate` is not blank.
+We do this by **wrapping** the original `IF(...)` statement (without the leading `=`) in another `IF`;
+within this "wrapper" `IF`, we use the [`ISBLANK` function](https://support.microsoft.com/en-us/excel/functions/is-functions) to check for a blank `speech_rate`.
+Putting it all together, the formula is `=IF(ISBLANK(Q2), "", IF(Q2 > P2, "fast", "slow"))`:
+
+{% include screengrab.html src="code-tokens/csv-categorize-formula-5.png" %}
+
+As you can see, in all the rows with blanks in the `speech_rate` column are also blank for `relative_speech_rate`.
+
+{: .note}
+> Let's say instead of putting `relative_speech_rate` into two bins, you wanted to just calculate a ratio of utterance <span class="layer">speech_rate</span> to participant <span class="participant-attr">speech_rate</span>.
+> In this case, you would just replace the inner `IF` with an arithmetic expression: `=IF(ISBLANK(Q2), "", Q2 / P2)`.
 
 {% include linklist.html %}

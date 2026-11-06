@@ -4,7 +4,7 @@ permalink: /doc/codetokens-praat-script
 parent: Coding tokens
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2026-11-04T14:39:35-05:00
+last_modified_date: 2026-11-06T16:00:25-05:00
 ---
 
 # {{ page.title }}
@@ -53,7 +53,8 @@ You only need to complete these steps once per computer.
 
 {: .note .no-collapse}
 > By default, `CodeTokens.praat` looks for these files in your Downloads folder.
-> If you download them to a different folder, change the `Input folder` setting on the [basic settings window](#basic-settings)
+> If you download them to a different folder, change the `Input folder` setting on the [basic settings window](#basic-settings).
+{% comment %}TODO nbsp. In Notepad++ use regex `[^`\s]+ [^`\r\n]+`{% endcomment %}
 
 We'll use a simple example for demonstration purposes: the pronounciation of _the_ with a full [i] vowel vs. a reduced [ə] vowel.
 To make this a manageable dataset, we'll only look at tokens from a single short transcript, `CB01pairs.eaf`.
@@ -233,6 +234,9 @@ Clicking _Continue_ on either window will load the first token's [coding screen]
   - Time buffer (in seconds) between autoplays when `CodeTokens.praat` loads the coding screen
   - This option is hidden if `Number of autoplays` is set to 0 or 1 on the [basic settings window](#basic-settings)
 
+{% comment %}TODO
+## Troubleshooting
+{% endcomment %}
 
 ## Coding non-APLS data
 
