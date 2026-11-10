@@ -4,7 +4,7 @@ permalink: /doc/code-tokens
 parent: How to use APLS
 nav_order: 65
 has_toc: false
-last_modified_date: 2026-11-06T16:00:25-05:00
+last_modified_date: 2026-11-10T10:26:35-05:00
 ---
 
 # {{ page.title }}
@@ -337,7 +337,7 @@ This is because the statement "this token's `speech_rate` is greater than its `p
 In other words, Excel doesn't have the situational awareness to know that the comparison `Q10 > P10` is meaningless because `Q10` is blank.
 
 {: .note}
-> As a [segment-dependent layer]({{ '/doc/layer-typology#segment-dependency' | relative_url }}, <span class="layer">speech_rate</span> has missing annotations for any utterance without <span class="layer">segment</span> annotations.
+> As a [segment-dependent layer]({{ '/doc/layer-typology#segment-dependency' | relative_url }}), <span class="layer">speech_rate</span> has missing annotations for any utterance without <span class="layer">segment</span> annotations.
 
 To deal with blanks, we need Excel to compare `speech_rate` to `participant_speech_rate` only if `speech_rate` is not blank.
 We do this by **wrapping** the original `IF(...)` statement (without the leading `=`) in another `IF`;
