@@ -505,8 +505,10 @@ to_create_layers <- to_create_layers |>
 ##List of Markdown files to be created
 to_create_layers <- to_create_layers |>
   map(~ c("---", paste0(.x, "---"), "",
+          "{% comment %}",
           "**Fill longer description here**", "",
-          "Any headings should be level-3", "", "",
+          "Any headings should be level-3",
+          "{% endcomment %}", "",
           "{% include linklist.html %}"))
 
 ##Optionally write new Markdown files
