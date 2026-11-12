@@ -3,7 +3,7 @@ title: Layers
 permalink: /doc/layer-field-guide
 parent: Detailed field guides
 nav_order: 10
-last_modified_date: 2025-03-24T12:22:15-04:00
+last_modified_date: 2026-11-12T09:24:46-05:00
 ---
 
 # Field guide: {{ page.title }}
@@ -28,10 +28,12 @@ _{{ layer.synced.short_description }}_
 
 {% include layer-props.html layers=layer excl_name=true %}
 
+{% assign layer_content = layer.content %}
+{% assign first_char = layer_content | slice: 0 %}
+{% if first_char == "<" %}
+{{ layer_content }}
+{% else %}
 More details coming soon!
-
-{% comment %}
-{{ layer.content }}
-{% endcomment %}
+{% endif %}
 
 {% endfor %}

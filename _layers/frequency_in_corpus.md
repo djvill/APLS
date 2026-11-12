@@ -34,10 +34,12 @@ versions:
   first_appeared: 0.1.0
   last_modified: 0.1.0
 color: dark orchid
-last_modified_date: 2026-02-09T12:47:52-05:00
+last_modified_date: 2026-11-12T09:24:46-05:00
 ---
 
+{% comment %}
 Frequency counts do not include transcripts in the categories "reading" or "pairs", since these would inflate frequency counts for words in those tasks.
+{% endcomment %}
 
 
 {% include linklist.html %}

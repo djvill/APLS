@@ -40,14 +40,11 @@ versions:
   first_appeared: 0.1.2
   last_modified: 0.1.2
 color: slate gray
-last_modified_date: 2026-11-11T17:01:28-05:00
+last_modified_date: 2026-11-12T09:24:45-05:00
 ---
 
-**within-participant**
-
-
 {% comment %}
-**Fill longer description here**
+**within-participant**
 
 Any headings should be level-3
 {% endcomment %}

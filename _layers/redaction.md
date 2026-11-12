@@ -34,13 +34,11 @@ versions:
   first_appeared: 0.1.0
   last_modified: 0.1.0
 color: cornflower blue
-last_modified_date: 2026-11-11T17:01:34-05:00
+last_modified_date: 2026-11-12T09:24:46-05:00
 ---
 
-https://djvill.github.io/APLS/doc/transcription-convention#redaction
-
 {% comment %}
-**Fill longer description here**
+https://djvill.github.io/APLS/doc/transcription-convention#redaction
 
 Any headings should be level-3
 {% endcomment %}
