@@ -43,6 +43,8 @@ defaults:
     values:
       layout: "page"
 
+excerpt_separator: ""
+
 ########################################
 #### Config for just-the-docs theme ####
 ########################################
