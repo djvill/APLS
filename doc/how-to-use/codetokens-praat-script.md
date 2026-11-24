@@ -4,7 +4,7 @@ permalink: /doc/codetokens-praat-script
 parent: Coding tokens
 grand_parent: How to use APLS
 nav_order: 10
-last_modified_date: 2026-11-06T16:00:25-05:00
+last_modified_date: 2026-11-24T13:29:18-05:00
 ---
 
 # {{ page.title }}
@@ -13,6 +13,8 @@ last_modified_date: 2026-11-06T16:00:25-05:00
 Many <span class="keyterm">linguistic variables</span> that are important to language variation and change research require a tedious and time-consuming step in the data preparation workflow: <span class="keyterm">auditory coding</span>, listening to individual tokens of a variable and determining which <span class="keyterm">variant</span> each token represents.
 One way to do auditory coding in APLS would be to [open each search result on the <span class="apls-page">Transcript</span> page](#viewing-tokens-on-the-transcript-page) and use the [word menu]({{ '/doc/view-transcript#listening-to-the-transcript' | relative_url }}) to play just the utterance that contains the token.
 But we've created a better way: `CodeTokens.praat`.
+
+[Download `CodeTokens.praat`](https://github.com/djvill/code-tokens-dot-praat/releases/latest/download/CodeTokens.praat){: .btn .fs-6 .no-extlink-icon}
 
 `CodeTokens.praat` is a program that runs within [Praat], a free program for phonetic analysis.
 It makes auditory coding much easier and faster by:
@@ -32,7 +34,7 @@ You only need to complete these steps once per computer.
 
 1. Download Praat from <https://praat.org/> and install it on your computer.
    - If you already have Praat, make sure it's at least version 6.4.32. You can check your Praat version in the Praat Objects window by selecting _Help_ > _About Praat_.
-1. Download `CodeTokens.praat` by clicking this link: <https://github.com/djvill/code-tokens-dot-praat/releases/latest/download/CodeTokens.praat>
+1. Download `CodeTokens.praat` by clicking the big button above.
    - When you open `CodeTokens.praat`, your computer will probably open it in Praat automatically. If not, open Praat and select _Praat_ > _Open Praat script..._
 
 
