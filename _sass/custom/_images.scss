@@ -4,8 +4,7 @@ img.screengrab {
   //Ensure screengrabs are always on their own line
   display: block;
   margin: 0.5em 0;
-  //Put border around screengrabs (in light mode only)
-  border: $screengrab-border;
+  filter: drop-shadow(0 0 5px hsl(0deg 0% 0% / 0.5));
   cursor: pointer;
   transition: 0.3s;
 }
@@ -79,9 +78,6 @@ img.screengrab {
 //Icons meant to be used inline
 .labbcat-icon, .github-icon {
   height: 1rem;
-  &.deselected {
-    opacity: 0.5;
-  }
 }
 //Transcript interpreted/raw selector
 .bordered-icon {
