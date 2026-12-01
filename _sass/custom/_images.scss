@@ -4,7 +4,7 @@ img.screengrab {
   //Ensure screengrabs are always on their own line
   display: block;
   margin: 0.5em 0;
-  filter: drop-shadow(0 0 5px hsl(0deg 0% 0% / 50%));
+  filter: drop-shadow(0 0 5px hsla(0deg 0% 0% / 50%));
   cursor: pointer;
   transition: 0.3s;
 }
