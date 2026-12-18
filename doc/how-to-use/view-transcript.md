@@ -6,7 +6,7 @@ parent: How to use APLS
 has_children: yes
 has_toc: no
 nav_order: 20
-last_modified_date: 2026-12-18T09:44:04-05:00
+last_modified_date: 2026-12-18T09:44:28-05:00
 ---
 
 # {{ page.title }}
@@ -672,7 +672,7 @@ You can also figure out [where an utterance begins and ends](#turns-and-utteranc
 >
 > - `e` stands for **edge**, as in [graph theory](https://en.wikipedia.org/wiki/Graph_theory). [LaBB-CAT] corpora like APLS are based on the annotation graph data model ([Bird and Liberman 1999]; [Fromont 2017]), which defines annotations as graph-theoretic edges.
 > - `m` stands for **meta layer**, the original term in LaBB-CAT for [phrase layers]({{ '/doc/layer-typology#scope' |relative_url }}), since <span class="layer">utterance</span> is a phrase layer. LaBB-CAT underwent some naming changes in [version 20210208](https://sourceforge.net/p/labbcat/code/HEAD/tree/CHANGELOG.txt#l407), but there are still vestiges of the old conventions (including for backward compatibility).
-> - `12` is the <span class="layer">utterance</span> layer **layer ID**. This is [pre-defined in new installations of LaBB-CAT](https://github.com/nzilbb/labbcat-server/blob/main/server/src/main/java/nzilbb/labbcat/server/db/SqlConstants.java).
+> - `12` is the <span class="layer">utterance</span> layer **layer ID**. Every layer has an integer ID. For layers like <span class="layer">utterance</span> that are integral to LaBB-CAT's layer schema, [IDs are pre-defined in new installations of LaBB-CAT](https://github.com/nzilbb/labbcat-server/blob/main/server/src/main/java/nzilbb/labbcat/server/db/SqlConstants.java).
 > - `109241` is this <span class="layer">utterance</span>'s **annotation ID** in the MySQL table that stores <span class="layer">utterance</span> annotations.
 
 ## Viewing transcript attributes
