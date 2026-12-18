@@ -6,7 +6,7 @@ parent: How to use APLS
 has_children: yes
 has_toc: no
 nav_order: 20
-last_modified_date: 2026-11-02T09:36:07-05:00
+last_modified_date: 2026-12-18T09:44:04-05:00
 ---
 
 # {{ page.title }}
@@ -666,7 +666,7 @@ You can also figure out [where an utterance begins and ends](#turns-and-utteranc
 
 {% include screengrab.html src="transcript/permalink-utterance-long.png" %}
 
-{: .under-the-hood}
+{: .under-the-hood #decoding-permalinks}
 > A permalink ID is not a random string of characters!
 > Here's how to decode an ID like `em_12_109241`:
 >

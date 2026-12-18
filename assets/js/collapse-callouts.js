@@ -68,3 +68,30 @@ window.addEventListener('DOMContentLoaded', () => {
 	var callouts = document.querySelectorAll(":is(.try-it, .try-it-title, .under-the-hood, .under-the-hood-title, .note, .note-title)");
 	callouts.forEach(collapsible);
 });
+
+//Open collapsible callouts if URI-targeted
+//Adapted from https://stackoverflow.com/a/37033774
+openDetails = () => {
+  var hash = location.hash.substring(1);
+  if (hash) {
+    var hashed = document.getElementById(hash);
+  }
+  if (hashed) {
+    if (hashed.tagName.toLowerCase() === 'details') {
+      var details = hashed;
+    } else {
+      var child = hashed.childNodes[0];
+      if (child) {
+        if (hashed.tagName.toLowerCase() === 'blockquote'
+            && child.tagName.toLowerCase() === 'details') {
+          var details = child;
+        }
+      }
+    }
+  }
+  if (details) {
+    details.open = true;
+  }
+}
+window.addEventListener('DOMContentLoaded', openDetails);
+window.addEventListener('hashchange', openDetails);
